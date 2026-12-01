@@ -906,7 +906,8 @@ const keyboardCompatDB = {
   'WEIKAV NUT65': {brand:'WEIKAV(웨이카브)', verdict:'ok', reason:OK_REASON, alias:['웨이카브 nut65']},
 
   /* ---------- CORSAIR(커세어) ---------- */
-  'CORSAIR Vanguard Pro 96': {brand:'CORSAIR(커세어)', verdict:'ok', reason:OK_REASON, alias:['커세어 뱅가드 pro 96']}
+  'CORSAIR Vanguard Pro 96': {brand:'CORSAIR(커세어)', verdict:'ok', reason:OK_REASON, alias:['커세어 뱅가드 pro 96']},
+  'CORSAIR K70 MAX': {brand:'CORSAIR(커세어)', verdict:'ok', reason:OK_REASON, alias:['커세어 k70 max']}
 };
 
 function startCompatCheck(){
