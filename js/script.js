@@ -24,6 +24,7 @@ photoSrc['우미어 로즈 위스퍼'] = 'images/Rose Whisper.png';
 photoSrc['우미어 스카이'] = 'images/Womier Sky.png';
 photoSrc['우미어 커피'] = 'images/Womier Coffee.png';
 photoSrc['기계식'] = 'images/Mechanical.png';
+photoSrc['멤브레인'] = 'images/Membrane.webp';
 photoSrc['팬터그래프'] = 'images/Pantograph.png';
 photoSrc['CHERRY'] = 'images/CHERRY.jpg';
 photoSrc['OEM'] = 'images/OEM.jpg';
