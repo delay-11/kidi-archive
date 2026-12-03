@@ -80,6 +80,11 @@ soundSrc['우미어 커피'] = 'audio/Womier Coffee.mp4';
 /* 미리듣기 버튼 아이콘 (이모지 대신 글자색을 따르는 SVG) */
 const ICON_SPEAKER = '<svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 
+/* 타건음 파일이 없는 스위치는 버튼을 '준비 중'으로 비활성 표시 */
+function previewBtn(name){
+  if(!soundSrc[name]) return `<button class="vi-play pending" disabled>${ICON_SPEAKER}준비 중</button>`;
+  return `<button class="vi-play" onclick="playPreview('${name}')">${ICON_SPEAKER}미리듣기</button>`;
+}
 function playPreview(name){
   const src = soundSrc[name];
   if(src){
@@ -418,7 +423,7 @@ function toggleVariantPanel(typeName){
     const specFab = specRows ? `<button class="vi-spec-fab" onclick="showSpecModal('${name}')">스펙</button>` : '';
     html += `<div class="variant-item">
       <div class="vi-photo-wrap">${photoSlot(name)}${specFab}</div>
-      <div class="vi-row"><span class="d-name" translate="no">${displayName}${quietBadge}${dustBadge}</span><div class="vi-actions"><button class="vi-play" onclick="playPreview('${name}')">${ICON_SPEAKER}미리듣기</button>${specRows ? `<button class="vi-compare" data-name="${name}" onclick="toggleCompare('${name}')">＋ 비교</button>` : ''}</div></div>
+      <div class="vi-row"><span class="d-name" translate="no">${displayName}${quietBadge}${dustBadge}</span><div class="vi-actions">${previewBtn(name)}${specRows ? `<button class="vi-compare" data-name="${name}" onclick="toggleCompare('${name}')">＋ 비교</button>` : ''}</div></div>
     </div>`;
   });
   html += `</div>`;
@@ -514,7 +519,7 @@ function openCompare(){
       ${photoSlot(n)}
       <div class="cmp-name" translate="no">${n}</div>
       <span class="cmp-type" style="color:var(${typeAccent(t)}); border-color:var(${typeAccent(t)})">${t}</span>
-      <button class="vi-play" onclick="playPreview('${n}')">${ICON_SPEAKER}미리듣기</button>
+      ${previewBtn(n)}
     </div>`;
   });
   rows.filter(k=>k!=='타입').forEach((k,ri)=>{
