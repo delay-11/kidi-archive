@@ -440,7 +440,7 @@ function syncVariantButtons(){
    휴대폰은 2개, 넓은 화면은 3개까지 나란히 볼 수 있어요. */
 let currentCategory = null;
 let compareList = [];
-const COMPARE_BAR_MAX = {'작동압':80, '구분압':80, '입력 지점':4, '총 이동거리':4.5};
+const COMPARE_BAR_MAX = {'작동압':100, '구분압':100, '입력 지점':4, '총 이동거리':4.5};
 const TYPE_FEEL = {'리니어':'걸림 없이 부드러워요', '택타일':'중간에 걸림이 느껴져요', '클릭':'걸림과 함께 딸깍 소리가 나요'};
 
 function compareMax(){ return window.innerWidth >= 700 ? 3 : 2; }
