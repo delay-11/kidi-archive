@@ -80,6 +80,11 @@ soundSrc['우미어 커피'] = 'audio/Womier Coffee.mp4';
 /* 미리듣기 버튼 아이콘 (이모지 대신 글자색을 따르는 SVG) */
 const ICON_SPEAKER = '<svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 
+/* 타건음 파일이 없는 스위치는 버튼을 '준비 중'으로 비활성 표시 */
+function previewBtn(name){
+  if(!soundSrc[name]) return `<button class="vi-play pending" disabled>${ICON_SPEAKER}준비 중</button>`;
+  return `<button class="vi-play" onclick="playPreview('${name}')">${ICON_SPEAKER}미리듣기</button>`;
+}
 function playPreview(name){
   const src = soundSrc[name];
   if(src){
@@ -138,9 +143,9 @@ const categoryData = {
     title:'스위치',
     sections:[
       { label:'타입', items:[
-        {name:'리니어', accent:'--linear', desc:'누르는 내내 걸림 없이 부드럽게 눌려요. <br class="br-web">상대적으로 조용한 편이에요.', variants:['오테뮤 적축','오테뮤 피치 V3','TTC 아이스프로즌 V2','HMX 마티니','우미어 민트 블리자드','우미어 로즈 위스퍼','우미어 스카이','우미어 커피']},
+        {name:'리니어', accent:'--linear', desc:'누르는 내내 걸림 없이 부드럽게 눌려요. <br class="br-web">상대적으로 조용한 편이에요.', variants:['오테뮤 적축','오테뮤 피치 V3','TTC 아이스프로즌 V2','HMX 마티니','우미어 민트 블리자드','우미어 로즈 위스퍼','우미어 스카이','우미어 커피','카일 BOX V2 적축']},
         {name:'택타일', accent:'--tactile', desc:'누르는 중간에 턱 걸리는 느낌이 있어요. <br class="br-web">손끝으로 입력을 확인하기 좋아요.', variants:['오테뮤 갈축','오테뮤 라임 V3','카일 BOX V2 갈축','카일 마시멜로우 택타일']},
-        {name:'클릭', accent:'--clicky', desc:'택타일 느낌에 또렷한 클릭 소리까지 <br class="br-web">더해진 타입이에요.', variants:['오테뮤 청축','카일 마시멜로우 클릭','카일 BOX V2 백축','오테뮤 청축 (방진축)']}
+        {name:'클릭', accent:'--clicky', desc:'택타일 느낌에 또렷한 클릭 소리까지 <br class="br-web">더해진 타입이에요.', variants:['오테뮤 청축','카일 마시멜로우 클릭','카일 BOX V2 백축','오테뮤 청축 (방진축)','카일 BOX 네이비축','카일 BOX 제이드축']}
       ]}
     ]
   },
@@ -318,10 +323,13 @@ const SWITCH_SPECS = {
   '카일 마시멜로우 택타일': [['타입','택타일'],['핀','5핀'],['작동압','38±10gf'],['구분압','55±10gf'],['입력 지점','2.0±0.4mm'],['총 이동거리','3.4±0.3mm']],
   '오테뮤 청축 (방진축)': [['타입','클릭'],['핀','3핀'],['작동압','50±10gf'],['구분압','60gf'],['입력 지점','2.2±0.6mm'],['총 이동거리','4.0mm']],
   'HMX 마티니': [['타입','리니어'],['핀','5핀'],['작동압','42±5gf'],['구분압','48±5gf'],['입력 지점','-'],['총 이동거리','4.0±0.2mm']],
-  '우미어 민트 블리자드': [['타입','리니어'],['핀','5핀'],['작동압','42±5gf'],['구분압','50±5gf'],['입력 지점','2.0±0.5mm'],['총 이동거리','3.80±0.3mm']],
-  '우미어 로즈 위스퍼': [['타입','리니어'],['핀','5핀'],['작동압','42±5gf'],['구분압','50±5gf'],['입력 지점','2.0±0.5mm'],['총 이동거리','3.80±0.3mm']],
-  '우미어 스카이': [['타입','리니어'],['핀','3핀'],['작동압','47±5gf'],['구분압','-'],['입력 지점','2.0±0.5mm'],['총 이동거리','3.80±0.3mm']],
-  '우미어 커피': [['타입','리니어'],['핀','3핀'],['작동압','40±5gf'],['구분압','-'],['입력 지점','2.0±0.5mm'],['총 이동거리','3.80±0.3mm']],
+  '우미어 민트 블리자드': [['타입','리니어'],['핀','5핀'],['작동압','42±5gf'],['구분압','50±5gf'],['입력 지점','2.0±0.5mm'],['총 이동거리','3.8±0.3mm']],
+  '우미어 로즈 위스퍼': [['타입','리니어'],['핀','5핀'],['작동압','42±5gf'],['구분압','50±5gf'],['입력 지점','2.0±0.5mm'],['총 이동거리','3.8±0.3mm']],
+  '우미어 스카이': [['타입','리니어'],['핀','3핀'],['작동압','47±5gf'],['구분압','-'],['입력 지점','2.0±0.5mm'],['총 이동거리','3.8±0.3mm']],
+  '우미어 커피': [['타입','리니어'],['핀','3핀'],['작동압','40±5gf'],['구분압','-'],['입력 지점','2.0±0.5mm'],['총 이동거리','3.8±0.3mm']],
+  '카일 BOX V2 적축': [['타입','리니어'],['핀','5핀'],['작동압','40gf'],['구분압','50gf'],['입력 지점','1.8±0.4mm'],['총 이동거리','3.6±0.3mm']],
+  '카일 BOX 네이비축': [['타입','클릭'],['핀','3핀'],['작동압','65±15gf'],['구분압','95±15gf'],['입력 지점','1.8±0.3mm'],['총 이동거리','3.6+0/-0.3mm']],
+  '카일 BOX 제이드축': [['타입','클릭'],['핀','3핀'],['작동압','50±15gf'],['구분압','75±15gf'],['입력 지점','1.8±0.3mm'],['총 이동거리','3.6+0/-0.3mm']],
 };
 
 function showSpecModal(name){
@@ -415,7 +423,7 @@ function toggleVariantPanel(typeName){
     const specFab = specRows ? `<button class="vi-spec-fab" onclick="showSpecModal('${name}')">스펙</button>` : '';
     html += `<div class="variant-item">
       <div class="vi-photo-wrap">${photoSlot(name)}${specFab}</div>
-      <div class="vi-row"><span class="d-name" translate="no">${displayName}${quietBadge}${dustBadge}</span><div class="vi-actions"><button class="vi-play" onclick="playPreview('${name}')">${ICON_SPEAKER}미리듣기</button>${specRows ? `<button class="vi-compare" data-name="${name}" onclick="toggleCompare('${name}')">＋ 비교</button>` : ''}</div></div>
+      <div class="vi-row"><span class="d-name" translate="no">${displayName}${quietBadge}${dustBadge}</span><div class="vi-actions">${previewBtn(name)}${specRows ? `<button class="vi-compare" data-name="${name}" onclick="toggleCompare('${name}')">＋ 비교</button>` : ''}</div></div>
     </div>`;
   });
   html += `</div>`;
@@ -437,7 +445,7 @@ function syncVariantButtons(){
    휴대폰은 2개, 넓은 화면은 3개까지 나란히 볼 수 있어요. */
 let currentCategory = null;
 let compareList = [];
-const COMPARE_BAR_MAX = {'작동압':80, '구분압':80, '입력 지점':4, '총 이동거리':4.5};
+const COMPARE_BAR_MAX = {'작동압':100, '구분압':100, '입력 지점':4, '총 이동거리':4.5};
 const TYPE_FEEL = {'리니어':'걸림 없이 부드러워요', '택타일':'중간에 걸림이 느껴져요', '클릭':'걸림과 함께 딸깍 소리가 나요'};
 
 function compareMax(){ return window.innerWidth >= 700 ? 3 : 2; }
@@ -511,7 +519,7 @@ function openCompare(){
       ${photoSlot(n)}
       <div class="cmp-name" translate="no">${n}</div>
       <span class="cmp-type" style="color:var(${typeAccent(t)}); border-color:var(${typeAccent(t)})">${t}</span>
-      <button class="vi-play" onclick="playPreview('${n}')">${ICON_SPEAKER}미리듣기</button>
+      ${previewBtn(n)}
     </div>`;
   });
   rows.filter(k=>k!=='타입').forEach((k,ri)=>{

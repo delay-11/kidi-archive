@@ -582,6 +582,8 @@ mark.hl{background:var(--accent-dim); color:var(--paper); padding:1px 2px; margi
   padding:6px 10px; cursor:pointer;
 }
 .vi-play:active{opacity:0.6;}
+.vi-play.pending{color:var(--paper-dim); border-style:dashed; cursor:default; opacity:0.7;}
+.vi-play.pending:active{opacity:0.7;}
 
 /* 카드 우상단 스펙 버튼 */
 .vi-photo-wrap{position:relative;}
