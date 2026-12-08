@@ -539,7 +539,10 @@ function openCompare(){
       const num = specNum(n,k);
       // 값이 '-'(정보 없음)면 막대를 비워 둠 (NaN이면 꽉 찬 막대로 보였음)
       const bar = max ? `<div class="cmp-bar"><i style="width:${isNaN(num) ? 0 : Math.min(100, num/max*100)}%; background:var(${typeAccent(specOf(n,'타입'))})"></i></div>` : '';
-      grid += `<div class="cmp-val${first}"><span>${specOf(n,k)}</span>${bar}</div>`;
+      // '스프링'처럼 일부 스위치에만 있는 항목은, 없는 스위치 칸을 '-' 없이 비워 둠
+      const has = (SWITCH_SPECS[n]||[]).some(r=>r[0]===k);
+      const val = has ? specOf(n,k) : (k==='스프링' ? '' : '-');
+      grid += `<div class="cmp-val${first}"><span>${val}</span>${bar}</div>`;
     });
   });
   grid += `</div>`;
