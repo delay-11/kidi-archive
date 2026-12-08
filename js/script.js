@@ -339,13 +339,15 @@ const SWITCH_SPECS = {
   '게이트론 황축 Pro 2.0': [['타입','리니어'],['핀','3핀'],['작동압','50±15gf'],['구분압','-'],['입력 지점','2.0±0.6mm'],['총 이동거리','4.0mm (max)']],
 };
 
+/* 화면에 보일 이름: 내부 이름 끝의 ' (방진축)'은 빼고 배지로 따로 보여줌 */
+function switchLabel(name){ return name.replace(/ \(방진축\)$/, ''); }
 function showSpecModal(name){
   const rows = SWITCH_SPECS[name];
   if(!rows) return;
   const modal = document.getElementById('specModal');
   modal.innerHTML = `
     <div class="spec-modal-head">
-      <span id="specModalTitle" translate="no">${name}</span>
+      <span id="specModalTitle" translate="no">${switchLabel(name)}</span>
       <button class="spec-modal-close" onclick="closeSpecModal()" aria-label="닫기">✕</button>
     </div>
     <div class="spec-modal-body">
@@ -486,7 +488,7 @@ function syncCompareUI(){
   if(!show){ bar.classList.add('hidden'); return; }
   const n = compareList.length;
   bar.innerHTML = `
-    <div class="cmp-chips">${compareList.map(name=>`<button class="cmp-chip" onclick="toggleCompare('${name}')" aria-label="${name} 빼기">${name}<span>✕</span></button>`).join('')}</div>
+    <div class="cmp-chips">${compareList.map(name=>`<button class="cmp-chip" onclick="toggleCompare('${name}')" aria-label="${switchLabel(name)} 빼기">${switchLabel(name)}<span>✕</span></button>`).join('')}</div>
     <button class="btn primary cmp-go" onclick="openCompare()" ${n < 2 ? 'disabled' : ''}>비교하기</button>`;
   bar.classList.remove('hidden');
 }
@@ -505,11 +507,11 @@ function compareSummary(names){
     return names.filter((n,i)=>vals[i]===min);
   };
   const light = lowest('작동압');
-  if(light) facts.push(`제일 가벼운 축 · <b>${light.join(', ')}</b> (${specOf(light[0],'작동압')})`);
+  if(light) facts.push(`제일 가벼운 축 · <b>${light.map(switchLabel).join(', ')}</b> (${specOf(light[0],'작동압')})`);
   const fast = lowest('입력 지점');
-  if(fast) facts.push(`제일 빨리 입력되는 축 · <b>${fast.join(', ')}</b> (${specOf(fast[0],'입력 지점')})`);
+  if(fast) facts.push(`제일 빨리 입력되는 축 · <b>${fast.map(switchLabel).join(', ')}</b> (${specOf(fast[0],'입력 지점')})`);
   const quiet = names.filter(n=>specOf(n,'타입').includes('저소음'));
-  if(quiet.length && quiet.length < names.length) facts.push(`조용한 축 · <b>${quiet.join(', ')}</b> (저소음)`);
+  if(quiet.length && quiet.length < names.length) facts.push(`조용한 축 · <b>${quiet.map(switchLabel).join(', ')}</b> (저소음)`);
   return {lines, facts};
 }
 
@@ -526,7 +528,7 @@ function openCompare(){
     const t = specOf(n,'타입');
     grid += `<div class="cmp-col-head">
       ${photoSlot(n)}
-      <div class="cmp-name" translate="no">${n}</div>
+      <div class="cmp-name" translate="no">${switchLabel(n)}${n!==switchLabel(n) ? `<span class="vi-dust">방진축</span>` : ''}</div>
       <span class="cmp-type" style="color:var(${typeAccent(t)}); border-color:var(${typeAccent(t)})">${t}</span>
       ${previewBtn(n)}
     </div>`;
