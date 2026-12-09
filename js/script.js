@@ -861,6 +861,7 @@ const keyboardCompatDB = {
 
   /* ---------- QSENN(큐센) ---------- */
   'QSENN Q108': {brand:'QSENN(큐센)', verdict:'ok', reason:OK_REASON, alias:['큐센 q108']},
+  'QSENN DT35 104': {brand:'QSENN(큐센)', verdict:'ok', reason:OK_REASON, alias:['큐센 dt35 104']},
 
   /* ---------- MONSTARGEAR(몬스타기어) ---------- */
   'MONSTARGEAR 가츠 닌자87 SE': {brand:'MONSTARGEAR(몬스타기어)', verdict:'ok', reason:OK_REASON, alias:['몬스타 가츠 닌자87 se']},
