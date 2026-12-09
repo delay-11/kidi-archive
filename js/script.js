@@ -17,6 +17,7 @@ photoSrc['카일 BOX V2 백축'] = 'images/Kailh BOX V2 White.png';
 photoSrc['카일 BOX V2 갈축'] = 'images/Kailh BOX V2 Brown.png';
 photoSrc['카일 마시멜로우 클릭'] = 'images/Kailh Marshmallow Click.png';
 photoSrc['카일 마시멜로우 택타일'] = 'images/Kailh Marshmallow Tactile.png';
+photoSrc['카일 BOX 네이비축'] = 'images/Kailh BOX Navy.png';
 photoSrc['오테뮤 청축 (방진축)'] = 'images/Outemu Dustproof Blue.png';
 photoSrc['HMX 마티니'] = 'images/HMX Martini.png';
 photoSrc['우미어 민트 블리자드'] = 'images/Mint Blizzard.png';
