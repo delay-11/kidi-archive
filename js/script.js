@@ -70,6 +70,7 @@ soundSrc['카일 BOX V2 백축'] = 'audio/Kailh BOX V2 White.mp4';
 soundSrc['카일 BOX V2 갈축'] = 'audio/Kailh BOX V2 Brown.mp4';
 soundSrc['카일 마시멜로우 클릭'] = 'audio/Kailh Marshmallow Click.mp4';
 soundSrc['카일 마시멜로우 택타일'] = 'audio/Kailh Marshmallow Tactile.mp4';
+soundSrc['카일 BOX 네이비축'] = 'audio/Kailh BOX Navy.mp4';
 soundSrc['오테뮤 청축 (방진축)'] = 'audio/Outemu Dustproof Blue.mp4';
 soundSrc['HMX 마티니'] = 'audio/HMX Martini.mp4';
 soundSrc['우미어 민트 블리자드'] = 'audio/Mint Blizzard.mp4';
