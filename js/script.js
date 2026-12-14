@@ -791,6 +791,7 @@ const keyboardCompatDB = {
   'ABKO K660': {brand:'ABKO(앱코)', verdict:'warn', reason:'기계식이지만 모델별로 조금씩 달라 구매 전 확인이 필요해요.', alias:['앱코 k660']},
   'ABKO MK108': {brand:'ABKO(앱코)', verdict:'no', reason:'멤브레인 방식이라 스위치 모양이 달라요.', alias:['앱코 mk108']},
   'ABKO CK580': {brand:'ABKO(앱코)', verdict:'ok', reason:OK_REASON, alias:['앱코 ck580']},
+  'ABKO K580': {brand:'ABKO(앱코)', verdict:'ok', reason:OK_REASON, alias:['앱코 k580']},
   'ABKO MK98': {brand:'ABKO(앱코)', verdict:'no', reason:'멤브레인 방식이라 스위치 모양이 달라요.', alias:['앱코 mk98']},
   'ABKO AK10': {brand:'ABKO(앱코)', verdict:'no', reason:'멤브레인 방식이라 스위치 모양이 달라요.', alias:['앱코 ak10']},
   'ABKO WKM40': {brand:'ABKO(앱코)', verdict:'no', reason:'멤브레인 방식이라 스위치 모양이 달라요.', alias:['앱코 wkm40']},
@@ -938,7 +939,10 @@ const keyboardCompatDB = {
 
   /* ---------- CORSAIR(커세어) ---------- */
   'CORSAIR Vanguard Pro 96': {brand:'CORSAIR(커세어)', verdict:'ok', reason:OK_REASON, alias:['커세어 뱅가드 pro 96']},
-  'CORSAIR K70 MAX': {brand:'CORSAIR(커세어)', verdict:'ok', reason:OK_REASON, alias:['커세어 k70 max']}
+  'CORSAIR K70 MAX': {brand:'CORSAIR(커세어)', verdict:'ok', reason:OK_REASON, alias:['커세어 k70 max']},
+
+  /* ---------- JOYTRON(조이트론) ---------- */
+  'JOYTRON JTMK-200L': {brand:'JOYTRON(조이트론)', verdict:'ok', reason:OK_REASON, alias:['조이트론 jtmk-200l', '조이트론 jtmk200l']}
 };
 
 function startCompatCheck(){
