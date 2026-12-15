@@ -804,6 +804,7 @@ const keyboardCompatDB = {
   'ABKO KM400': {brand:'ABKO(앱코)', verdict:'no', reason:'멤브레인 방식이라 스위치 모양이 달라요.', alias:['앱코 km400']},
   'ABKO KN01C': {brand:'ABKO(앱코)', verdict:'ok', reason:OK_REASON, alias:['앱코 kn01c']},
   'ABKO COX 엠프리스': {brand:'ABKO(앱코)', verdict:'ok', reason:OK_REASON, alias:['앱코 cox 엠프리스']},
+  'ABKO COX CFL101': {brand:'ABKO(앱코)', verdict:'ok', reason:OK_REASON, alias:['앱코 cox cfl101']},
 
   /* ---------- AULA(독거미) ---------- */
   'AULA F108 Pro': {brand:'AULA(독거미)', verdict:'ok', reason:OK_REASON, alias:['아울라 f108 pro']},
