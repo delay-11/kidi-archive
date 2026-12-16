@@ -81,6 +81,7 @@ soundSrc['게이트론 은축 Pro 3.0 (방진축)'] = 'audio/Gateron Silver Pro 
 soundSrc['게이트론 홍축 Pro 3.0'] = 'audio/Gateron Red Pro 3.0.mp4';
 soundSrc['게이트론 청축 Pro 3.0'] = 'audio/Gateron Blue Pro 3.0.mp4';
 soundSrc['게이트론 황축 Pro 3.0'] = 'audio/Gateron Yellow Pro 3.0.mp4';
+soundSrc['게이트론 황축 Pro 2.0'] = 'audio/Gateron Yellow Pro 2.0.mp4';
 soundSrc['오테뮤 청축 (방진축)'] = 'audio/Outemu Dustproof Blue.mp4';
 soundSrc['HMX 마티니'] = 'audio/HMX Martini.mp4';
 soundSrc['우미어 민트 블리자드'] = 'audio/Mint Blizzard.mp4';
