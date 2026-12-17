@@ -19,6 +19,7 @@ photoSrc['카일 마시멜로우 클릭'] = 'images/Kailh Marshmallow Click.png'
 photoSrc['카일 마시멜로우 택타일'] = 'images/Kailh Marshmallow Tactile.png';
 photoSrc['카일 BOX 네이비축'] = 'images/Kailh BOX Navy.png';
 photoSrc['카일 BOX 제이드축'] = 'images/Kailh BOX Jade.png';
+photoSrc['카일 BOX V2 적축'] = 'images/Kailh BOX V2 Red.png';
 photoSrc['게이트론 갈축 Pro 3.0'] = 'images/Gateron Brown Pro 3.0.png';
 photoSrc['게이트론 백축 Pro 3.0'] = 'images/Gateron White Pro 3.0.png';
 photoSrc['게이트론 은축 Pro 3.0 (방진축)'] = 'images/Gateron Silver Pro 3.0.png';
