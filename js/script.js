@@ -24,6 +24,7 @@ photoSrc['게이트론 백축 Pro 3.0'] = 'images/Gateron White Pro 3.0.png';
 photoSrc['게이트론 은축 Pro 3.0 (방진축)'] = 'images/Gateron Silver Pro 3.0.png';
 photoSrc['게이트론 홍축 Pro 3.0'] = 'images/Gateron Red Pro 3.0.png';
 photoSrc['게이트론 청축 Pro 3.0'] = 'images/Gateron Blue Pro 3.0.png';
+photoSrc['게이트론 황축 Pro 3.0'] = 'images/Gateron Yellow Pro 3.0.png';
 photoSrc['오테뮤 청축 (방진축)'] = 'images/Outemu Dustproof Blue.png';
 photoSrc['HMX 마티니'] = 'images/HMX Martini.png';
 photoSrc['우미어 민트 블리자드'] = 'images/Mint Blizzard.png';
