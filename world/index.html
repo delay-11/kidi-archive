@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>KIDI WORLD</title>
+<meta name="description" content="스위치 소리를 듣고, 조합하고, 놀면서 취향을 발견하는 키디의 작은 방.">
+<meta property="og:title" content="KIDI WORLD">
+<meta property="og:description" content="스위치 소리를 듣고, 조합하고, 놀면서 취향을 발견하는 키디의 작은 방.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="world.css">
+<script>
+  /* 테마를 그리기 전에 정해서 깜빡임을 막아요 */
+  (function(){
+    var saved = null;
+    try { saved = localStorage.getItem('kidiWorldTheme'); } catch(e){}
+    var night = saved ? saved === 'night' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.theme = night ? 'night' : 'day';
+  })();
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <button id="backBtn" class="back-btn" type="button" hidden aria-label="방 전체 보기">
+    <span class="chev" aria-hidden="true"></span><span class="back-label">방 전체</span>
+  </button>
+  <a class="logo" href="./" translate="no">KIDI<span aria-hidden="true">/</span>WORLD</a>
+  <button id="themeBtn" class="theme-btn" type="button" aria-pressed="false">
+    <span class="theme-icon" aria-hidden="true"></span><span class="theme-label">밤으로</span>
+  </button>
+</header>
+
+<main id="main" class="stage-wrap">
+  <h1 class="sr-only">키디월드</h1>
+
+  <!-- 1) 전체 방 -->
+  <section id="roomView" class="view is-active" aria-label="키디의 방">
+    <div class="scene scene-room" style="--ratio: 1273 / 905">
+      <img class="scene-img" src="images/room-day.jpg" alt="크림색 벽으로 둘러싸인 작은 방. 창밖은 파란 하늘이고, 책상 위 모니터에 KIDI WORLD가 떠 있어요. 의자 위에서 검은 고양이 연탄이가 고개를 들고 있어요." width="1273" height="905" decoding="async" fetchpriority="high">
+      <img class="scene-img scene-img-night" src="images/room-night.jpg" alt="" aria-hidden="true" width="1273" height="905" decoding="async">
+      <button class="spot spot-enter" type="button" data-enter style="--l:34.2%; --t:22.1%; --w:33.4%; --h:29.3%" aria-label="모니터 앞으로 가기"></button>
+      <button class="spot spot-enter" type="button" data-enter style="--l:56.6%; --t:51.4%; --w:27.9%; --h:42%" aria-label="의자에 앉기"></button>
+    </div>
+  </section>
+
+  <!-- 2) 정면 책상 -->
+  <section id="deskView" class="view" aria-label="책상 앞" hidden>
+    <div class="scene" style="--ratio: 1672 / 941">
+      <img class="scene-img" src="images/desk-day.jpg" alt="정면에서 본 책상. 모니터, 키보드, 마우스, 스위치 테스터가 있고 모니터 옆에서 연탄이가 자고 있어요." width="1672" height="941" decoding="async">
+      <img class="scene-img scene-img-night" src="images/desk-night.jpg" alt="" aria-hidden="true" width="1672" height="941" decoding="async">
+      <div class="night-layer" aria-hidden="true">
+        <span class="glow" style="--x:13.8%; --y:66%; --r:30%"></span>
+        <span class="glow glow-cool" style="--x:50%; --y:45%; --r:34%"></span>
+      </div>
+
+      <button class="spot" type="button" data-content="typing" style="--l:35%; --t:73.6%; --w:25.9%; --h:11.6%">
+        <span class="chip"><b>키보드</b><small>타건 플레이룸</small></span>
+      </button>
+      <button class="spot" type="button" data-content="lab" style="--l:81%; --t:61.6%; --w:9.6%; --h:19.4%">
+        <span class="chip chip-left"><b>스위치 테스터</b><small>스위치 연구소</small></span>
+      </button>
+      <button class="spot" type="button" data-content="worldcup" style="--l:31.7%; --t:26.6%; --w:37.1%; --h:40.4%">
+        <span class="chip"><b>모니터</b><small>소리 이상형 월드컵</small></span>
+      </button>
+      <button class="spot" type="button" data-content="canvas" style="--l:63.2%; --t:75.8%; --w:7%; --h:8.6%">
+        <span class="chip"><b>마우스</b><small>사운드 캔버스</small></span>
+      </button>
+
+      <button id="yeontan" class="spot spot-cat" type="button" style="--l:67.2%; --t:63.2%; --w:13.2%; --h:14%" aria-label="연탄이 쓰다듬기"></button>
+      <p id="catBubble" class="cat-bubble" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <a href="../">KIDI ARCHIVE로 가기</a>
+  <span>© 2026 KidiKidi</span>
+</footer>
+
+<dialog id="contentSheet" class="sheet" aria-labelledby="sheetTitle">
+  <p class="sheet-eyebrow" id="sheetEyebrow"></p>
+  <h2 id="sheetTitle"></h2>
+  <p id="sheetDesc"></p>
+  <p class="sheet-soon">곧 열려요</p>
+  <form method="dialog"><button class="btn-accent" type="submit">책상으로 돌아가기</button></form>
+</dialog>
+
+<script src="world.js"></script>
+</body>
+</html>
