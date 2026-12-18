@@ -4,24 +4,9 @@
   const roomView = document.getElementById('roomView');
   const deskView = document.getElementById('deskView');
   const backBtn = document.getElementById('backBtn');
-  const themeBtn = document.getElementById('themeBtn');
   const sheet = document.getElementById('contentSheet');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const canHover = window.matchMedia('(hover: hover)');
-
-  /* ---------- 낮 / 밤 ---------- */
-  function syncThemeButton(){
-    const night = root.dataset.theme === 'night';
-    themeBtn.setAttribute('aria-pressed', String(night));
-    themeBtn.querySelector('.theme-label').textContent = night ? '낮으로' : '밤으로';
-    themeBtn.setAttribute('aria-label', night ? '낮으로 바꾸기' : '밤으로 바꾸기');
-  }
-  themeBtn.addEventListener('click', () => {
-    root.dataset.theme = root.dataset.theme === 'night' ? 'day' : 'night';
-    try { localStorage.setItem('kidiWorldTheme', root.dataset.theme); } catch(e){}
-    syncThemeButton();
-  });
-  syncThemeButton();
 
   /* ---------- 방 ↔ 책상 전환 ---------- */
   let current = 'room';
@@ -75,7 +60,7 @@
 
   /* ---------- 물건 = 메뉴 ---------- */
   const CONTENTS = {
-    typing:   {eyebrow:'KEYBOARD',      title:'타건 플레이룸',      desc:'짧은 문장을 따라 치면서 스위치 소리를 들어봐요.'},
+    typing:   {eyebrow:'KEYBOARD',      title:'타건 플레이룸',      href:'typing.html'},
     lab:      {eyebrow:'SWITCH TESTER', title:'스위치 연구소',      desc:'스위치를 찾아보고, 소리를 듣고, 내 키보드에 조합해서 저장해요.'},
     worldcup: {eyebrow:'MONITOR',       title:'소리 이상형 월드컵', desc:'이름과 사진은 가리고, 소리만 듣고 더 좋은 쪽을 골라요.'},
     canvas:   {eyebrow:'MOUSE',         title:'사운드 캔버스',      desc:'키를 누를 때마다 동그라미가 하나씩 생겨 그림이 돼요.'}
@@ -88,6 +73,7 @@
   function openContent(key){
     const c = CONTENTS[key];
     if(!c) return;
+    if(c.href){ location.href = c.href; return; }   // 완성된 콘텐츠는 그 페이지로 이동
     document.getElementById('sheetEyebrow').textContent = c.eyebrow;
     document.getElementById('sheetTitle').textContent = c.title;
     document.getElementById('sheetDesc').textContent = c.desc;

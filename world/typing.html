@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>타건 플레이룸 · KIDI WORLD</title>
+<meta name="description" content="짧은 문장을 따라 치면서 스위치 소리를 들어보는 곳.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="world.css">
+<link rel="stylesheet" href="typing.css">
+<script>
+  (function(){
+    var saved = null;
+    try { saved = localStorage.getItem('kidiWorldTheme'); } catch(e){}
+    var night = saved ? saved === 'night' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.theme = night ? 'night' : 'day';
+  })();
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="back-btn" href="./#desk" aria-label="책상으로 돌아가기">
+    <span class="chev" aria-hidden="true"></span><span class="back-label">책상</span>
+  </a>
+  <a class="logo" href="./" translate="no">KIDI<span aria-hidden="true">/</span>WORLD</a>
+  <button id="themeBtn" class="theme-btn" type="button" aria-pressed="false">
+    <span class="theme-icon" aria-hidden="true"></span><span class="theme-label">밤으로</span>
+  </button>
+</header>
+
+<main id="main" class="play">
+  <h1 class="play-title">타건 플레이룸</h1>
+
+  <!-- 지금 스위치 -->
+  <section class="panel switch-panel" aria-label="스위치 설정">
+    <p class="now"><span class="now-label">지금 스위치</span> <b id="nowSwitch">불러오는 중…</b></p>
+    <div class="switch-row">
+      <label class="field">
+        <span class="sr-only">스위치 바꾸기</span>
+        <select id="switchSelect"></select>
+      </label>
+      <label class="field">
+        <span class="sr-only">연구소 설정 불러오기</span>
+        <select id="presetSelect"></select>
+      </label>
+    </div>
+  </section>
+
+  <!-- 따라 칠 문장 -->
+  <section class="panel type-panel" aria-label="따라 칠 문장">
+    <p id="sentence" class="sentence" aria-live="polite"></p>
+    <label class="sr-only" for="typeInput">문장을 따라 입력하세요</label>
+    <input id="typeInput" class="type-input" type="text" placeholder="문장을 따라 입력하세요."
+      autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next">
+    <div class="type-foot">
+      <button id="nextBtn" class="ghost-btn" type="button">다른 문장</button>
+      <label class="volume">
+        <span>음량</span>
+        <input id="volume" type="range" min="0" max="100" step="5" value="70" aria-describedby="volumeValue">
+        <output id="volumeValue">70%</output>
+      </label>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <a href="../">KIDI ARCHIVE로 가기</a>
+  <span>© 2026 KidiKidi</span>
+</footer>
+
+<script src="theme.js"></script>
+<script src="typing.js"></script>
+</body>
+</html>

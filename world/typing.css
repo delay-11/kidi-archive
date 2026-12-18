@@ -1,0 +1,86 @@
+/* KIDI WORLD — 타건 플레이룸 (world.css 위에 덧붙임) */
+
+:root{
+  --ghost:#B9ABA0;          /* 아직 안 친 글자 */
+  --wrong:#D1323A;          /* 틀린 글자 */
+}
+:root[data-theme="night"]{
+  --ghost:#6E6A82;
+  --wrong:#FF6B72;
+}
+
+.back-btn{text-decoration:none;color:var(--text)}
+
+.play{
+  width:100%;max-width:880px;margin:0 auto;padding:8px 16px 0;
+  flex:1;display:flex;flex-direction:column;gap:14px;
+}
+.play-title{
+  margin:6px 0 2px;font-size:22px;font-weight:700;letter-spacing:-.01em;
+}
+.panel{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:16px;
+  transition:background-color .8s var(--ease), border-color .8s var(--ease);
+}
+
+/* ---------- 스위치 ---------- */
+.now{margin:0 0 12px;font-size:15px}
+.now-label{color:var(--text-dim)}
+.switch-row{display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:560px){.switch-row{grid-template-columns:1fr 1fr}}
+.field select{
+  width:100%;min-height:44px;padding:0 36px 0 12px;
+  border:1px solid var(--line);border-radius:12px;
+  background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23998' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center;
+  color:var(--text);font:inherit;font-size:14px;
+  appearance:none;-webkit-appearance:none;cursor:pointer;
+}
+.field select:disabled{opacity:.55;cursor:default}
+
+/* ---------- 문장 ---------- */
+.type-panel{padding:22px 16px 14px}
+.sentence{
+  margin:4px 0 20px;
+  font-size:22px;line-height:1.7;letter-spacing:.01em;
+  word-break:keep-all;overflow-wrap:anywhere;
+  min-height:1.7em;
+}
+@media (min-width:640px){.sentence{font-size:28px}}
+.sentence span{
+  color:var(--ghost);
+  text-decoration:underline;text-decoration-color:var(--line);
+  text-decoration-thickness:2px;text-underline-offset:7px;
+  transition:color .08s linear;
+}
+/* 굵기를 바꾸면 글자 폭이 달라져 줄이 흔들려서, 테두리 두께로 진하게 보이게 함 */
+.sentence span.ok{color:var(--text);-webkit-text-stroke:.45px currentColor;text-decoration-color:transparent}
+.sentence span.bad{color:var(--wrong);-webkit-text-stroke:.45px currentColor;text-decoration-color:var(--wrong)}
+.sentence span.wait{color:var(--text);text-decoration-color:var(--text-dim)}   /* 한글 조합 중: 판정 보류 */
+.sentence span.extra{color:var(--wrong);text-decoration:line-through}
+.sentence.done span{color:var(--text)}
+.sentence.done{animation:done .5s var(--ease)}
+@keyframes done{40%{transform:translateY(-2px)}}
+
+.type-input{
+  width:100%;min-height:52px;padding:0 14px;
+  border:1px solid var(--line);border-radius:14px;
+  background:var(--bg);color:var(--text);
+  font:inherit;font-size:17px;
+}
+.type-input::placeholder{color:var(--text-dim)}
+.type-input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+
+.type-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-top:12px;
+}
+.ghost-btn{
+  min-height:40px;padding:0 14px;border-radius:999px;
+  border:1px solid var(--line);background:transparent;cursor:pointer;font-size:14px;
+}
+.volume{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-dim)}
+.volume input{width:110px;accent-color:#C9A44A}
+.volume output{min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
