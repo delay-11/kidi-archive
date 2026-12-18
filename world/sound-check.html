@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>타건음 확인 · KIDI WORLD</title>
+<style>
+  :root{--bg:#F7ECE9;--text:#2B2724;--dim:#7A6F66;--surface:#FFFBF5;--line:#E4D3C9;--accent:#F3D488}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+  main{max-width:880px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-size:22px;margin:0 0 6px}
+  .lead{margin:0 0 20px;color:var(--dim);font-size:14px;line-height:1.6}
+  .try{position:sticky;top:0;z-index:2;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:16px}
+  .try b{font-size:15px}
+  .try input{width:100%;margin-top:10px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;background:#fff}
+  .grid{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+  .card.on{outline:2px solid #C9A44A}
+  .card h2{font-size:15px;margin:0 0 2px}
+  .card p{margin:0 0 8px;font-size:12px;color:#A3222A}
+  .hits{display:flex;flex-wrap:wrap;gap:6px}
+  .hits button,.pick{min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;cursor:pointer}
+  .hits .pick{background:var(--accent);border-color:transparent;font-weight:700;padding:0 12px}
+  .hits button.play{background:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+  <h1>타건음 확인</h1>
+  <p class="lead">영상에서 한 번씩 친 소리만 잘라낸 결과예요. 번호를 눌러 하나씩 들어보고,<br>“이걸로 쳐보기”를 누른 뒤 아래 칸에 글자를 치면 그 스위치 소리가 나요.</p>
+
+  <div class="try">
+    <b id="current">스위치를 골라주세요</b>
+    <input id="typeBox" type="text" placeholder="여기에 아무 글자나 쳐보세요" autocomplete="off" disabled>
+  </div>
+
+  <div class="grid" id="list"></div>
+</main>
+<script>
+(async function(){
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const manifest = await (await fetch('../audio/hits/manifest.json')).json();
+  const cache = {};
+  let current = null;
+
+  async function buffers(name){
+    if(cache[name]) return cache[name];
+    const m = manifest[name];
+    cache[name] = await Promise.all(Array.from({length:m.count}, (_, i) =>
+      fetch(`../${m.dir}/${i+1}.wav`).then(r => r.arrayBuffer()).then(b => ctx.decodeAudioData(b))));
+    return cache[name];
+  }
+  function play(buf){
+    if(ctx.state === 'suspended') ctx.resume();
+    const s = ctx.createBufferSource(); s.buffer = buf;
+    // 같은 소리만 반복되면 어색해서 음 높이를 아주 조금씩 바꿔줌
+    s.playbackRate.value = 0.97 + Math.random() * 0.06;
+    s.connect(ctx.destination); s.start();
+  }
+
+  const list = document.getElementById('list');
+  for(const [name, m] of Object.entries(manifest)){
+    const card = document.createElement('div'); card.className = 'card';
+    card.innerHTML = `<h2></h2>${m.note ? '<p></p>' : ''}<div class="hits"></div>`;
+    card.querySelector('h2').textContent = name;
+    if(m.note) card.querySelector('p').textContent = m.note;
+    const hits = card.querySelector('.hits');
+    for(let i = 0; i < m.count; i++){
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1;
+      b.setAttribute('aria-label', `${name} ${i+1}번 듣기`);
+      b.onclick = async () => play((await buffers(name))[i]);
+      hits.appendChild(b);
+    }
+    const pick = document.createElement('button'); pick.type = 'button'; pick.className = 'pick'; pick.textContent = '이걸로 쳐보기';
+    pick.onclick = async () => {
+      await buffers(name);
+      current = name;
+      document.querySelectorAll('.card').forEach(c => c.classList.remove('on')); card.classList.add('on');
+      document.getElementById('current').textContent = '지금 스위치 · ' + name;
+      const box = document.getElementById('typeBox'); box.disabled = false; box.focus();
+    };
+    hits.appendChild(pick);
+    list.appendChild(card);
+  }
+
+  // 키를 누를 때마다 (꾹 누르고 있을 때 반복되는 입력은 빼고) 랜덤 타건음 하나
+  document.getElementById('typeBox').addEventListener('keydown', e => {
+    if(!current || e.repeat) return;
+    const arr = cache[current];
+    play(arr[Math.floor(Math.random() * arr.length)]);
+  });
+})();
+</script>
+</body>
+</html>

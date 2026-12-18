@@ -1,0 +1,107 @@
+{
+ "오테뮤 갈축": {
+  "dir": "audio/hits/outemu-brown",
+  "count": 8
+ },
+ "오테뮤 적축": {
+  "dir": "audio/hits/outemu-red",
+  "count": 8
+ },
+ "오테뮤 청축": {
+  "dir": "audio/hits/outemu-blue",
+  "count": 8
+ },
+ "오테뮤 피치 V3": {
+  "dir": "audio/hits/outemu-peach-v3",
+  "count": 8
+ },
+ "오테뮤 라임 V3": {
+  "dir": "audio/hits/outemu-lime-v3",
+  "count": 8,
+  "note": "원본 녹음 잡음이 커서 소리가 흐릴 수 있음"
+ },
+ "TTC 아이스프로즌 V2": {
+  "dir": "audio/hits/ttc-ice-frozen-v2",
+  "count": 8
+ },
+ "카일 BOX V2 백축": {
+  "dir": "audio/hits/kailh-box-v2-white",
+  "count": 8
+ },
+ "카일 BOX V2 갈축": {
+  "dir": "audio/hits/kailh-box-v2-brown",
+  "count": 8
+ },
+ "카일 마시멜로우 클릭": {
+  "dir": "audio/hits/kailh-marshmallow-click",
+  "count": 8
+ },
+ "카일 마시멜로우 택타일": {
+  "dir": "audio/hits/kailh-marshmallow-tactile",
+  "count": 8
+ },
+ "카일 BOX 네이비축": {
+  "dir": "audio/hits/kailh-box-navy",
+  "count": 8
+ },
+ "카일 BOX 제이드축": {
+  "dir": "audio/hits/kailh-box-jade",
+  "count": 8
+ },
+ "카일 BOX V2 적축": {
+  "dir": "audio/hits/kailh-box-v2-red",
+  "count": 8
+ },
+ "게이트론 갈축 Pro 3.0": {
+  "dir": "audio/hits/gateron-brown-pro-3-0",
+  "count": 8
+ },
+ "게이트론 백축 Pro 3.0": {
+  "dir": "audio/hits/gateron-white-pro-3-0",
+  "count": 8
+ },
+ "게이트론 은축 Pro 3.0 (방진축)": {
+  "dir": "audio/hits/gateron-silver-pro-3-0",
+  "count": 8
+ },
+ "게이트론 홍축 Pro 3.0": {
+  "dir": "audio/hits/gateron-red-pro-3-0",
+  "count": 8
+ },
+ "게이트론 청축 Pro 3.0": {
+  "dir": "audio/hits/gateron-blue-pro-3-0",
+  "count": 8
+ },
+ "게이트론 황축 Pro 3.0": {
+  "dir": "audio/hits/gateron-yellow-pro-3-0",
+  "count": 8
+ },
+ "게이트론 황축 Pro 2.0": {
+  "dir": "audio/hits/gateron-yellow-pro-2-0",
+  "count": 8
+ },
+ "오테뮤 청축 (방진축)": {
+  "dir": "audio/hits/outemu-dustproof-blue",
+  "count": 8
+ },
+ "HMX 마티니": {
+  "dir": "audio/hits/hmx-martini",
+  "count": 8
+ },
+ "우미어 민트 블리자드": {
+  "dir": "audio/hits/mint-blizzard",
+  "count": 8
+ },
+ "우미어 로즈 위스퍼": {
+  "dir": "audio/hits/rose-whisper",
+  "count": 8
+ },
+ "우미어 스카이": {
+  "dir": "audio/hits/womier-sky",
+  "count": 8
+ },
+ "우미어 커피": {
+  "dir": "audio/hits/womier-coffee",
+  "count": 8
+ }
+}
