@@ -145,11 +145,6 @@ button{font:inherit;color:inherit}
   -webkit-tap-highlight-color:transparent;
   touch-action:manipulation;
 }
-:root[data-theme="night"] .spot{
-  left:var(--l-n,var(--l));top:var(--t-n,var(--t));
-  width:var(--w-n,var(--w));height:var(--h-n,var(--h));
-}
-:root:not([data-theme="night"]) .night-only{display:none}
 /* 작은 물건도 손가락으로 누르기 쉽게 눌리는 영역을 조금 넓힘 */
 .spot::before{content:"";position:absolute;inset:-6px;border-radius:inherit}
 /* 외곽선 (임시: 물건 모양 마스크가 오면 교체) */
@@ -200,7 +195,7 @@ button{font:inherit;color:inherit}
 .spot-cat{border-radius:40% 40% 30% 30%}
 .spot-cat::after{display:none}
 .cat-bubble{
-  position:absolute;left:64.1%;top:50.5%;   /* 연탄이 머리 위 */
+  position:absolute;left:67.5%;top:55.4%;   /* 연탄이 머리 위 */
   transform:translate(-50%,calc(-100% - 8px)) scale(.9);
   margin:0;padding:7px 12px;border-radius:14px;
   background:var(--surface);color:var(--text);
@@ -210,7 +205,6 @@ button{font:inherit;color:inherit}
   transition:opacity .2s var(--ease), transform .2s var(--ease);
   z-index:4;
 }
-:root[data-theme="night"] .cat-bubble{left:67.5%;top:55.4%}
 .cat-bubble::after{
   content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;
   background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:2px;
