@@ -1,0 +1,262 @@
+/* KIDI WORLD — 방 화면
+   지금 쓰는 방 이미지는 구성안 PDF에서 꺼낸 임시 이미지예요.
+   밤 모드도 진짜 밤 이미지가 오기 전까지 색을 덮어서 흉내만 내요. */
+
+:root{
+  --font-body:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --font-display:'Space Grotesk',-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+
+  --bg:#F2E1DB;          /* 방 이미지 바깥 색과 맞춤 */
+  --text:#2B2724;
+  --text-dim:#7A6F66;
+  --surface:#FFFBF5;
+  --line:#E4D3C9;
+  --accent:#F3D488;      /* 버터 옐로 */
+  --accent-ink:#2B2724;
+  --outline:#FFF6DC;
+  --outline-shadow:rgba(163,95,0,.45);
+  --focus:#2B2724;
+  --night-tint:0;
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+
+:root[data-theme="night"]{
+  --bg:#1B1C2B;
+  --text:#F1ECE2;
+  --text-dim:#A6A1B5;
+  --surface:#25273A;
+  --line:#363852;
+  --accent:#F3D488;
+  --accent-ink:#1B1C2B;
+  --outline:#FFE7A6;
+  --outline-shadow:rgba(243,212,136,.55);
+  --focus:#F3D488;
+  --night-tint:1;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  min-height:100dvh;
+  display:flex;flex-direction:column;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  -webkit-font-smoothing:antialiased;
+  transition:background-color .8s var(--ease), color .8s var(--ease);
+}
+button{font:inherit;color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+
+/* ---------- 상단 ---------- */
+.topbar{
+  width:100%;max-width:880px;margin:0 auto;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  padding:14px 16px;
+}
+.logo{
+  grid-column:2;
+  font-family:var(--font-display);font-weight:700;font-size:17px;letter-spacing:.04em;
+  color:var(--text);text-decoration:none;
+}
+.logo span{color:var(--text-dim);margin:0 1px}
+.back-btn,.theme-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  min-height:40px;padding:0 14px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface);
+  font-size:14px;cursor:pointer;
+  transition:background-color .8s var(--ease), border-color .8s var(--ease);
+}
+.back-btn{grid-column:1;justify-self:start}
+.theme-btn{grid-column:3;justify-self:end}
+.back-btn[hidden]{display:none}
+.chev{width:8px;height:8px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-left:3px}
+.theme-icon{
+  width:14px;height:14px;border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+:root[data-theme="night"] .theme-icon{
+  background:transparent;
+  box-shadow:inset -5px -2px 0 0 var(--accent);
+}
+@media (max-width:420px){
+  .back-label,.theme-label{display:none}
+  .back-btn,.theme-btn{width:40px;padding:0;justify-content:center}
+  .back-btn .chev{margin-left:4px}
+}
+
+/* ---------- 무대 ---------- */
+.stage-wrap{
+  width:100%;max-width:880px;margin:0 auto;padding:0 12px;
+  flex:1;display:grid;align-content:center;
+}
+.view{grid-area:1/1}
+.view[hidden]{display:none}
+
+.scene{
+  position:relative;
+  aspect-ratio:var(--ratio);
+  width:100%;
+  border-radius:20px;
+  overflow:hidden;
+  isolation:isolate;
+  transform-origin:var(--zoom-origin, 50% 40%);
+}
+.scene-img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+
+/* 방 → 책상 전환 */
+.view.leaving .scene{animation:zoomOut .6s var(--ease) forwards}
+.view.entering .scene{animation:zoomIn .6s var(--ease) both}
+#roomView .scene{--zoom-origin:50% 36%}
+@keyframes zoomOut{to{transform:scale(1.7);opacity:0}}
+@keyframes zoomIn{from{transform:scale(1.08);opacity:0}}
+#deskView.leaving .scene{animation:fadeOut .45s var(--ease) forwards}
+#roomView.entering .scene{animation:zoomBack .6s var(--ease) both}
+@keyframes fadeOut{to{opacity:0;transform:scale(.97)}}
+@keyframes zoomBack{from{transform:scale(1.7);opacity:0}}
+
+/* ---------- 밤 (임시 연출) ---------- */
+.night-layer{
+  position:absolute;inset:0;pointer-events:none;
+  opacity:var(--night-tint);
+  transition:opacity .9s var(--ease);
+}
+.night-layer::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,#2A2E5C 0%,#3A3466 60%,#4A3A5E 100%);
+  mix-blend-mode:multiply;
+  opacity:.62;
+}
+.glow{
+  position:absolute;left:var(--x);top:var(--y);
+  width:var(--r);aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(255,214,140,.75) 0%, rgba(255,190,110,.28) 38%, rgba(255,190,110,0) 70%);
+  mix-blend-mode:screen;
+}
+.glow-cool{background:radial-gradient(circle, rgba(196,198,255,.42) 0%, rgba(160,160,240,.14) 45%, rgba(160,160,240,0) 70%)}
+
+/* ---------- 누를 수 있는 물건 ---------- */
+.spot{
+  position:absolute;
+  left:var(--l);top:var(--t);width:var(--w);height:var(--h);
+  padding:0;margin:0;border:0;background:transparent;
+  border-radius:14px;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+/* 작은 물건도 손가락으로 누르기 쉽게 눌리는 영역을 조금 넓힘 */
+.spot::before{content:"";position:absolute;inset:-6px;border-radius:inherit}
+/* 외곽선 (임시: 물건 모양 마스크가 오면 교체) */
+.spot::after{
+  content:"";position:absolute;inset:-2px;border-radius:inherit;
+  border:2px solid var(--outline);
+  box-shadow:0 0 0 1px var(--outline-shadow), 0 0 18px 2px var(--outline-shadow);
+  opacity:0;transform:scale(.98);
+  transition:opacity .18s var(--ease), transform .18s var(--ease);
+  pointer-events:none;
+}
+.spot:focus-visible{outline:none}
+.spot.is-active::after,
+.spot:focus-visible::after{opacity:1;transform:none}
+@media (hover:hover){
+  .spot:hover::after{opacity:1;transform:none}
+  .spot:hover .chip{opacity:1;transform:translate(-50%,0)}
+  .spot:hover .chip-left{transform:translate(0,0)}
+}
+
+/* 안내 칩: 콘텐츠가 연결된 물건에만, 호버·포커스·첫 터치 때만 보임 */
+.chip{
+  position:absolute;left:50%;bottom:calc(100% + 10px);
+  display:flex;flex-direction:column;align-items:flex-start;gap:1px;
+  padding:7px 12px;border-radius:12px;
+  background:var(--surface);color:var(--text);
+  box-shadow:0 6px 20px rgba(60,40,30,.18);
+  white-space:nowrap;text-align:left;
+  opacity:0;transform:translate(-50%,4px);
+  transition:opacity .18s var(--ease), transform .18s var(--ease);
+  pointer-events:none;z-index:3;
+}
+.chip b{font-size:13px;font-weight:700}
+.chip small{font-size:12px;color:var(--text-dim)}
+.chip-left{left:auto;right:0;transform:translate(0,4px)}
+.spot.is-active .chip,.spot:focus-visible .chip{opacity:1;transform:translate(-50%,0)}
+.spot.is-active .chip-left,.spot:focus-visible .chip-left{transform:translate(0,0)}
+@media (max-width:560px){
+  .chip{padding:5px 9px;border-radius:10px}
+  .chip b{font-size:12px}
+  .chip small{font-size:11px}
+}
+
+/* 방 화면 진입 영역: 칩 없이 외곽선만 */
+.spot-enter{border-radius:22px}
+
+/* ---------- 연탄이 ---------- */
+.spot-cat{border-radius:40% 40% 30% 30%}
+.spot-cat::after{display:none}
+.cat-bubble{
+  position:absolute;left:73.8%;top:63.2%;
+  transform:translate(-50%,calc(-100% - 8px)) scale(.9);
+  margin:0;padding:7px 12px;border-radius:14px;
+  background:var(--surface);color:var(--text);
+  font-size:13px;white-space:nowrap;
+  box-shadow:0 6px 20px rgba(60,40,30,.18);
+  opacity:0;pointer-events:none;
+  transition:opacity .2s var(--ease), transform .2s var(--ease);
+  z-index:4;
+}
+.cat-bubble::after{
+  content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;
+  background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:2px;
+}
+.cat-bubble.show{opacity:1;transform:translate(-50%,calc(-100% - 8px))}
+/* 귀찮아할 때 말풍선이 살짝 흔들림 (연탄이 움직임 소스가 오면 교체) */
+.cat-bubble.show.grumpy{animation:grumpy .4s ease-in-out}
+@keyframes grumpy{
+  25%{transform:translate(calc(-50% - 3px),calc(-100% - 8px)) rotate(-2deg)}
+  75%{transform:translate(calc(-50% + 3px),calc(-100% - 8px)) rotate(2deg)}
+}
+@media (max-width:560px){.cat-bubble{font-size:12px;padding:5px 10px}}
+
+/* ---------- 안내 문구 · 하단 ---------- */
+.hint{
+  margin:14px 0 0;text-align:center;font-size:13px;color:var(--text-dim);
+  transition:opacity .4s var(--ease);
+}
+.hint.gone{opacity:0}
+.foot{
+  width:100%;max-width:880px;margin:0 auto;
+  display:flex;justify-content:space-between;gap:12px;
+  padding:20px 16px 24px;font-size:12px;color:var(--text-dim);
+}
+.foot a{color:inherit;text-underline-offset:3px}
+
+/* ---------- 콘텐츠 시트 (준비 중) ---------- */
+.sheet{
+  width:min(420px,calc(100% - 32px));
+  border:0;border-radius:20px;padding:26px 24px 22px;
+  background:var(--surface);color:var(--text);
+  box-shadow:0 20px 60px rgba(30,20,20,.3);
+}
+.sheet::backdrop{background:rgba(30,24,30,.45)}
+.sheet[open]{animation:sheetIn .28s var(--ease)}
+@keyframes sheetIn{from{opacity:0;transform:translateY(10px)}}
+.sheet-eyebrow{margin:0 0 6px;font-family:var(--font-display);font-size:12px;letter-spacing:.06em;color:var(--text-dim)}
+.sheet h2{margin:0 0 8px;font-size:22px}
+.sheet p{margin:0 0 6px;line-height:1.6}
+.sheet-soon{font-size:13px;color:var(--text-dim)}
+.sheet form{margin-top:18px}
+.btn-accent{
+  width:100%;min-height:48px;border:0;border-radius:14px;
+  background:var(--accent);color:var(--accent-ink);
+  font-weight:700;font-size:15px;cursor:pointer;
+}
+
+/* ---------- 움직임 줄이기 ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
