@@ -50,28 +50,26 @@
 
   <!-- 2) 정면 책상 -->
   <section id="deskView" class="view" aria-label="책상 앞" hidden>
-    <div class="scene" style="--ratio: 1672 / 941">
-      <img class="scene-img" src="images/desk-day.jpg" alt="정면에서 본 책상. 모니터, 키보드, 마우스, 스위치 테스터가 있고 모니터 옆에서 연탄이가 자고 있어요." width="1672" height="941" decoding="async">
-      <img class="scene-img scene-img-night" src="images/desk-night.jpg" alt="" aria-hidden="true" width="1672" height="941" decoding="async">
-      <div class="night-layer" aria-hidden="true">
-        <span class="glow" style="--x:13.8%; --y:66%; --r:30%"></span>
-        <span class="glow glow-cool" style="--x:50%; --y:45%; --r:34%"></span>
-      </div>
+    <!-- 낮·밤 그림의 물건 위치가 조금 달라서 위치값을 두 벌(--l / --l-n) 둠 -->
+    <div class="scene scene-room" style="--ratio: 1333 / 927">
+      <img class="scene-img" src="images/desk-day.jpg" alt="정면에서 본 책상. 모니터, 키보드, 스위치 테스터가 있고 의자 위에 연탄이가 서서 이쪽을 보고 있어요." width="1333" height="927" decoding="async">
+      <img class="scene-img scene-img-night" src="images/desk-night.jpg" alt="" aria-hidden="true" width="1333" height="927" decoding="async">
 
-      <button class="spot" type="button" data-content="typing" style="--l:35%; --t:73.6%; --w:25.9%; --h:11.6%">
+      <button class="spot" type="button" data-content="typing" style="--l:36.4%; --t:56.3%; --w:21.8%; --h:7.3%; --l-n:37.5%; --t-n:58.7%; --w-n:18.4%; --h-n:7.1%">
         <span class="chip"><b>키보드</b><small>타건 플레이룸</small></span>
       </button>
-      <button class="spot" type="button" data-content="lab" style="--l:81%; --t:61.6%; --w:9.6%; --h:19.4%">
+      <button class="spot" type="button" data-content="lab" style="--l:76.5%; --t:43.1%; --w:9.4%; --h:13.2%; --l-n:73.5%; --t-n:41.7%; --w-n:9.8%; --h-n:12.4%">
         <span class="chip chip-left"><b>스위치 테스터</b><small>스위치 연구소</small></span>
       </button>
-      <button class="spot" type="button" data-content="worldcup" style="--l:31.7%; --t:26.6%; --w:37.1%; --h:40.4%">
+      <button class="spot" type="button" data-content="worldcup" style="--l:33.4%; --t:21.3%; --w:36%; --h:29.1%; --l-n:34.1%; --t-n:23.4%; --w-n:35.3%; --h-n:30.2%">
         <span class="chip"><b>모니터</b><small>소리 이상형 월드컵</small></span>
       </button>
-      <button class="spot" type="button" data-content="canvas" style="--l:63.2%; --t:75.8%; --w:7%; --h:8.6%">
+      <!-- 낮 그림에는 마우스가 없어서 밤에만 보임 -->
+      <button class="spot night-only" type="button" data-content="canvas" style="--l-n:56.9%; --t-n:60.4%; --w-n:5%; --h-n:4.7%">
         <span class="chip"><b>마우스</b><small>사운드 캔버스</small></span>
       </button>
 
-      <button id="yeontan" class="spot spot-cat" type="button" style="--l:67.2%; --t:63.2%; --w:13.2%; --h:14%" aria-label="연탄이 쓰다듬기"></button>
+      <button id="yeontan" class="spot spot-cat" type="button" style="--l:58.1%; --t:50.9%; --w:12%; --h:27%; --l-n:61.4%; --t-n:55.8%; --w-n:12.2%; --h-n:22.1%" aria-label="연탄이 쓰다듬기"></button>
       <p id="catBubble" class="cat-bubble" role="status" aria-live="polite"></p>
     </div>
   </section>

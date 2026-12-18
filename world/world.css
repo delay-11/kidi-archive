@@ -1,7 +1,5 @@
 /* KIDI WORLD — 방 화면
-   지금 쓰는 방 이미지는 구성안 PDF에서 꺼낸 임시 이미지예요.
-   창밖은 낮엔 파란 하늘, 밤엔 별하늘 이미지로 바뀌고,
-   방 전체 조명은 진짜 밤 이미지가 오기 전까지 색을 덮어서 흉내만 내요. */
+   방 전체·정면 책상 모두 낮/밤 그림을 겹쳐두고 테마에 따라 서서히 바꿔요. */
 
 :root{
   --font-body:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
@@ -113,8 +111,7 @@ button{font:inherit;color:inherit}
   transition:opacity .9s var(--ease);
 }
 
-/* 방 전체: 낮·밤 그림이 따로 있어서 색 덮기 없이 이미지만 바꿈.
-   그림 가장자리는 배경색으로 자연스럽게 사라지게 */
+/* 그림 가장자리는 배경색으로 자연스럽게 사라지게 */
 .scene-room{border-radius:0;overflow:visible}
 .scene-room .scene-img:not(.scene-img-night){
   opacity:calc(1 - var(--night-tint));
@@ -138,28 +135,6 @@ button{font:inherit;color:inherit}
 @keyframes fadeOut{to{opacity:0;transform:scale(.97)}}
 @keyframes zoomBack{from{transform:scale(1.7);opacity:0}}
 
-/* ---------- 밤 (임시 연출) ---------- */
-.night-layer{
-  position:absolute;inset:0;pointer-events:none;
-  opacity:var(--night-tint);
-  transition:opacity .9s var(--ease);
-}
-.night-layer::before{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,#2A2E5C 0%,#3A3466 60%,#4A3A5E 100%);
-  mix-blend-mode:multiply;
-  opacity:.62;
-}
-.glow{
-  position:absolute;left:var(--x);top:var(--y);
-  width:var(--r);aspect-ratio:1;
-  transform:translate(-50%,-50%);
-  border-radius:50%;
-  background:radial-gradient(circle, rgba(255,214,140,.75) 0%, rgba(255,190,110,.28) 38%, rgba(255,190,110,0) 70%);
-  mix-blend-mode:screen;
-}
-.glow-cool{background:radial-gradient(circle, rgba(196,198,255,.42) 0%, rgba(160,160,240,.14) 45%, rgba(160,160,240,0) 70%)}
-
 /* ---------- 누를 수 있는 물건 ---------- */
 .spot{
   position:absolute;
@@ -170,6 +145,11 @@ button{font:inherit;color:inherit}
   -webkit-tap-highlight-color:transparent;
   touch-action:manipulation;
 }
+:root[data-theme="night"] .spot{
+  left:var(--l-n,var(--l));top:var(--t-n,var(--t));
+  width:var(--w-n,var(--w));height:var(--h-n,var(--h));
+}
+:root:not([data-theme="night"]) .night-only{display:none}
 /* 작은 물건도 손가락으로 누르기 쉽게 눌리는 영역을 조금 넓힘 */
 .spot::before{content:"";position:absolute;inset:-6px;border-radius:inherit}
 /* 외곽선 (임시: 물건 모양 마스크가 오면 교체) */
@@ -220,7 +200,7 @@ button{font:inherit;color:inherit}
 .spot-cat{border-radius:40% 40% 30% 30%}
 .spot-cat::after{display:none}
 .cat-bubble{
-  position:absolute;left:73.8%;top:63.2%;
+  position:absolute;left:64.1%;top:50.5%;   /* 연탄이 머리 위 */
   transform:translate(-50%,calc(-100% - 8px)) scale(.9);
   margin:0;padding:7px 12px;border-radius:14px;
   background:var(--surface);color:var(--text);
@@ -230,6 +210,7 @@ button{font:inherit;color:inherit}
   transition:opacity .2s var(--ease), transform .2s var(--ease);
   z-index:4;
 }
+:root[data-theme="night"] .cat-bubble{left:67.5%;top:55.4%}
 .cat-bubble::after{
   content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;
   background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:2px;
