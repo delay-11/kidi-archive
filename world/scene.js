@@ -266,7 +266,7 @@ function render(){
  $('scene').dataset.view=v;
  document.querySelectorAll('[data-view-btn]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.viewBtn===v));
  document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.mode===m));
- $('modeLabel').textContent=m==='day'?'불 끄기':'불 켜기';
+ $('modeLabel').textContent=m==='day'?'저녁으로':'아침으로';
  $('motionSelect').value=st.motion;
  $('motionStatus').textContent=label[st.action]||label.rest;
  image('base','base-fixed.png');
