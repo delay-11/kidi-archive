@@ -786,7 +786,7 @@ const keyboardCompatDB = {
   'ABKO A108K': {brand:'ABKO(앱코)', verdict:'ok', reason:OK_REASON, alias:['앱코 a108k']},
   'ABKO K561': {brand:'ABKO(앱코)', verdict:'ok', reason:OK_REASON, alias:['앱코 k561']},
   'ABKO AS104': {brand:'ABKO(앱코)', verdict:'ok', reason:OK_REASON, alias:['앱코 as104']},
-  'ABKO ACH105': {brand:'ABKO(앱코)', verdict:'ok', reason:OK_REASON, alias:['앱코 ach105']},
+  'ABKO ACH105 오피스워커': {brand:'ABKO(앱코)', verdict:'ok', reason:OK_REASON, alias:['앱코 ach105', '앱코 ach105 오피스워커']},
   'ABKO KN30BT': {brand:'ABKO(앱코)', verdict:'ok', reason:OK_REASON, alias:['앱코 kn30bt']},
   'ABKO ACH108': {brand:'ABKO(앱코)', verdict:'ok', reason:OK_REASON, alias:['앱코 ach108']},
   'ABKO AF108PRO': {brand:'ABKO(앱코)', verdict:'ok', reason:OK_REASON, alias:['앱코 af108pro']},
