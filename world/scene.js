@@ -266,8 +266,7 @@ function render(){
  $('scene').dataset.view=v;
  document.querySelectorAll('[data-view-btn]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.viewBtn===v));
  document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.mode===m));
- $('viewHit').setAttribute('aria-label',v==='room-angle'?'책상 앞으로 가기':'방 전체 보기');
- $('modeHit').setAttribute('aria-label',m==='day'?'밤으로 바꾸기':'낮으로 바꾸기');
+ $('modeLabel').textContent=m==='day'?'다크모드':'라이트모드';
  $('motionSelect').value=st.motion;
  $('motionStatus').textContent=label[st.action]||label.rest;
  image('base','base-fixed.png');

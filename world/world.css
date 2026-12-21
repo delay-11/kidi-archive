@@ -23,6 +23,18 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #c8a5
 .nav-hit{position:absolute;border-radius:30px;padding:0;z-index:7;opacity:0;font-size:0;color:transparent}
 .nav-hit:focus-visible{opacity:1;background:#f4da92;color:#302a29;font-size:12px;display:flex;align-items:center;justify-content:center;text-decoration:none}
 .hidden{display:none!important}
+/* 위쪽 버튼 (그림에 있던 버튼과 같은 자리·크기·색) */
+.view{container-type:inline-size}
+.pill{position:absolute;top:1.3%;height:3.65cqw;padding:0 1.25cqw;border-radius:999px;z-index:7;display:flex;align-items:center;gap:.7cqw;font-size:1.45cqw;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.pill-back{left:8.95%;background:#6E5D57;color:#FFF8F2}
+.pill-mode{right:8.95%;background:#EADFDC;color:#5E504A}
+:root[data-theme="night"] .pill-back{background:#FBF5EC;color:#3A302B}
+:root[data-theme="night"] .pill-mode{background:#3B3442;color:#F6EEE6;box-shadow:inset 0 0 0 1px #5d5868}
+.pill .chev{width:.75cqw;height:.75cqw;border-left:.22cqw solid currentColor;border-bottom:.22cqw solid currentColor;transform:rotate(45deg);margin-left:.3cqw}
+.mode-icon{width:1.45cqw;height:1.45cqw;border-radius:50%;box-shadow:inset -.5cqw -.2cqw 0 0 currentColor}
+:root[data-theme="night"] .mode-icon{box-shadow:none;background:#F3D488}
+@media (hover:hover){.pill:hover{filter:brightness(.96)}}
+.pill:focus-visible{outline:2px solid #c8a53b;outline-offset:3px}
 .view .sprite.breathing{animation:catBreath 3.7s ease-in-out infinite}
 @keyframes catBreath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.016)}}
 
