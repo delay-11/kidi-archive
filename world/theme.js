@@ -7,8 +7,8 @@
   function sync(){
     const night = root.dataset.theme === 'night';
     btn.setAttribute('aria-pressed', String(night));
-    btn.querySelector('.theme-label').textContent = night ? '낮으로' : '밤으로';
-    btn.setAttribute('aria-label', night ? '낮으로 바꾸기' : '밤으로 바꾸기');
+    btn.querySelector('.theme-label').textContent = night ? '불 켜기' : '불 끄기';
+    btn.setAttribute('aria-label', night ? '불 켜서 낮으로 바꾸기' : '불 꺼서 밤으로 바꾸기');
   }
   btn.addEventListener('click', () => {
     root.dataset.theme = root.dataset.theme === 'night' ? 'day' : 'night';
