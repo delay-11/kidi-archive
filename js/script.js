@@ -897,6 +897,7 @@ const keyboardCompatDB = {
 
   /* ---------- g-clicker(지클릭커) ---------- */
   'g-clicker GTR87': {brand:'g-clicker(지클릭커)', verdict:'ok', reason:OK_REASON, alias:['지클릭커 gtr87']},
+  'g-clicker OFFICEPRO EK600': {brand:'g-clicker(지클릭커)', verdict:'ok', reason:OK_REASON, alias:['지클릭커 officepro ek600']},
 
   /* ---------- Gravastar(그라바스타) ---------- */
   'Gravastar Mercury K98 Pro': {brand:'Gravastar(그라바스타)', verdict:'ok', reason:OK_REASON, alias:['그라바스타 머큐리 k98 pro']},
