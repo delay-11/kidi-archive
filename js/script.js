@@ -961,7 +961,10 @@ const keyboardCompatDB = {
   'CORSAIR K70 MAX': {brand:'CORSAIR(커세어)', verdict:'ok', reason:OK_REASON, alias:['커세어 k70 max']},
 
   /* ---------- JOYTRON(조이트론) ---------- */
-  'JOYTRON JTMK-200L': {brand:'JOYTRON(조이트론)', verdict:'ok', reason:OK_REASON, alias:['조이트론 jtmk-200l', '조이트론 jtmk200l']}
+  'JOYTRON JTMK-200L': {brand:'JOYTRON(조이트론)', verdict:'ok', reason:OK_REASON, alias:['조이트론 jtmk-200l', '조이트론 jtmk200l']},
+
+  /* ---------- atto ---------- */
+  'atto QKBD10': {brand:'atto', verdict:'no', reason:LP_REASON, alias:['아토 qkbd10']}
 };
 
 function startCompatCheck(){
