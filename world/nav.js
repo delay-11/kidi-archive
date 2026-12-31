@@ -13,7 +13,7 @@
   const SECTIONS = {
     typing:   {title:'타건 플레이룸',            src:'typing.html'},
     play:     {title:'사운드 플레이존',          playzone:true},
-    lab:      {title:'스위치 연구소',            src:'soon.html?c=lab'},
+    lab:      {title:'스위치 연구소',            src:'lab.html'},
     art:      {title:'타건 아트',                src:'soon.html?c=art'},
     worldcup: {title:'스위치 소리 이상형 월드컵', src:'soon.html?c=worldcup'},
     rhythm:   {title:'탄이의 리듬교실',          src:'soon.html?c=rhythm'}

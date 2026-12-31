@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>스위치 연구소 · KIDI WORLD</title>
+<meta name="description" content="스위치 소리를 찾아 듣고, 키마다 다른 스위치를 넣어 보는 곳.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="section.css">
+<link rel="stylesheet" href="lab.css">
+<script>
+  (function(){
+    var saved = null;
+    try { saved = localStorage.getItem('kidiWorldTheme'); } catch(e){}
+    var night = saved ? saved === 'night' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.theme = night ? 'night' : 'day';
+    if(/[?&]embed=1/.test(location.search)) document.documentElement.classList.add('embed');
+  })();
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="back-btn" href="./#desk" data-to-desk aria-label="책상으로 돌아가기"><span class="chev" aria-hidden="true"></span><span class="back-label">책상</span></a>
+  <a class="logo" href="./" translate="no">KIDI<span aria-hidden="true">/</span>WORLD</a>
+  <button id="themeBtn" class="theme-btn" type="button" aria-pressed="false"><span class="theme-icon" aria-hidden="true"></span><span class="theme-label">저녁으로</span></button>
+</header>
+
+<main class="lab" id="lab" data-step="pick">
+  <h1 class="lab-title">스위치 연구소</h1>
+
+  <!-- 휴대폰: 두 단계로 나눠 보여 줌 -->
+  <div class="steps" role="tablist" aria-label="연구소 단계">
+    <button type="button" role="tab" id="tabPick" aria-controls="stepPick" aria-selected="true"><b>1</b>스위치 고르기</button>
+    <button type="button" role="tab" id="tabKeys" aria-controls="stepKeys" aria-selected="false"><b>2</b>키별 설정</button>
+  </div>
+
+  <!-- 1. 스위치 고르기 -->
+  <section class="step step-pick" id="stepPick" role="tabpanel" aria-labelledby="tabPick">
+    <h2 class="step-title">스위치 고르기</h2>
+    <div class="finder">
+      <label class="search">
+        <span class="sr-only">브랜드나 제품 이름으로 찾기</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+        <input id="search" type="search" placeholder="브랜드나 제품 이름으로 찾기" autocomplete="off" spellcheck="false">
+      </label>
+      <div class="filters">
+        <div class="chips" id="brandChips" role="group" aria-label="브랜드"></div>
+        <div class="chips" id="typeChips" role="group" aria-label="타입"></div>
+      </div>
+      <div class="finder-foot">
+        <button type="button" class="ghost-btn" id="randomPick"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/></svg>랜덤 선택</button>
+        <button type="button" class="text-btn" id="resetFilters" hidden>필터 초기화</button>
+      </div>
+    </div>
+
+    <div class="pick-body">
+      <div>
+        <div class="cards" id="cards"></div>
+        <div class="empty" id="empty" hidden>
+          <p>조건에 맞는 스위치가 없어요.</p>
+          <button type="button" class="btn-accent" id="emptyReset">필터 초기화</button>
+        </div>
+      </div>
+
+      <!-- 고른 스위치 자세히 -->
+      <aside class="detail" id="detail" aria-live="polite">
+        <div class="detail-empty" id="detailEmpty">
+          <p>카드를 누르면 소리가 나고<br>여기에 자세한 정보가 보여요.</p>
+        </div>
+        <div class="detail-body" id="detailBody" hidden>
+          <button type="button" class="detail-close" id="detailClose" aria-label="자세히 닫기">×</button>
+          <img id="dPhoto" alt="" width="240" height="240">
+          <p class="d-brand" id="dBrand"></p>
+          <h3 class="d-name"><span id="dName"></span> <span class="badge" id="dBadge" hidden></span></h3>
+          <p class="d-type" id="dType"></p>
+          <dl class="d-specs" id="dSpecs"></dl>
+          <div class="d-actions">
+            <button type="button" class="btn-accent" id="dListen">소리 다시 듣기</button>
+            <button type="button" class="ghost-btn" id="dPlay">이 스위치로 타건하기</button>
+            <a class="ghost-btn" id="dLink" target="_blank" rel="noopener" hidden>상품 보러 가기</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- 휴대폰: 고른 스위치가 아래에 붙어 있음 -->
+    <div class="pick-bar" id="pickBar" hidden>
+      <i class="dot" id="barDot"></i>
+      <span class="bar-name" id="barName"></span>
+      <button type="button" class="ghost-btn" id="barMore">자세히</button>
+      <button type="button" class="btn-accent" id="barNext">키별 설정</button>
+    </div>
+  </section>
+
+  <!-- 2. 키별 설정 -->
+  <section class="step step-keys" id="stepKeys" role="tabpanel" aria-labelledby="tabKeys">
+    <h2 class="step-title">키별 설정</h2>
+
+    <div class="current">
+      <span class="current-label">고른 스위치</span>
+      <span class="current-name" id="curName">아직 고르지 않았어요</span>
+      <button type="button" class="text-btn" id="changeSwitch">스위치 변경</button>
+    </div>
+
+    <div class="apply-row">
+      <button type="button" class="btn-accent" id="applySelected" disabled>선택 키에 적용</button>
+    </div>
+
+    <p class="key-info" id="keyInfo" aria-live="polite"></p>
+
+    <div class="kb-scroll">
+      <div class="kb" id="kb" role="group" aria-label="화면 키보드"></div>
+    </div>
+
+    <div class="tools">
+      <button type="button" class="ghost-btn" id="selectAll">전체 선택</button>
+      <button type="button" class="ghost-btn" id="selectNone">선택 해제</button>
+      <button type="button" class="ghost-btn" id="randomAll">전체 랜덤</button>
+      <button type="button" class="ghost-btn" id="undo" disabled>되돌리기</button>
+      <button type="button" class="ghost-btn" id="testMode" aria-pressed="false">타건해 보기</button>
+      <button type="button" class="btn-accent" id="save">저장</button>
+    </div>
+    <p class="save-state" id="saveState" aria-live="polite"></p>
+    <button type="button" class="text-btn play-link" id="openPlayroom" hidden>저장한 설정으로 타건 플레이룸 가기 →</button>
+
+    <ul class="legend" id="legend" aria-label="사용 중인 스위치"></ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <a href="../">KIDI ARCHIVE로 가기</a>
+  <span>© 2026 KidiKidi</span>
+</footer>
+
+<script src="data/switches.js"></script>
+<script src="kidi-switch.js"></script>
+<script src="embed.js"></script>
+<script src="theme.js"></script>
+<script src="lab.js"></script>
+</body>
+</html>

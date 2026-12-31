@@ -1,22 +1,14 @@
 /* KIDI WORLD — 타건 플레이룸
    - 짧은 문장을 따라 치면 키를 누를 때마다 고른 스위치의 타건음이 나요.
-   - 타수·순위 같은 기록은 일부러 보여주지 않아요.
+   - 타수·순위 같은 기록은 일부러 보여주지 않아요. 친 글은 저장하지 않아요.
+   - 스위치 목록과 소리는 data/switches.js, kidi-switch.js를 같이 써요.
 
-   저장 위치 (브라우저 localStorage)
-   - kidiLab.applied : 스위치 연구소에서 마지막으로 적용한 설정 {setting, at}  ← 연구소가 씀
-   - kidiLab.presets : 연구소에 저장한 설정 목록 [{name, setting}]          ← 연구소가 씀
-   - kidiPlay.setting: 플레이룸에서 마지막으로 고른 설정 {setting, at}       ← 여기서만 씀 (연구소 저장본은 건드리지 않음)
-   - kidiPlay.volume : 음량 0~100
-
-   setting 모양
-   - {mode:'all',  switch:'오테뮤 피치 V3'}          모든 키가 같은 스위치
-   - {mode:'random'}                                키마다 다른 스위치 (랜덤)
-   - {mode:'keys', base:'…', keys:{KeyA:'…', …}}     키별로 정한 스위치 (연구소에서 만듦)
+   지금 쓰는 소리 kidiPlay.setting (플레이룸·연구소 '이 스위치로 타건하기'가 씀)
+   - {mode:'single', id}  모든 키가 같은 스위치
+   - {mode:'random'}      키마다 다른 스위치 (랜덤)
+   - {mode:'lab'}         연구소에 저장한 키 배치(kidiLab.layout)를 그대로 — 여기서는 읽기만 해요
 */
 (function(){
-  const MANIFEST_URL = '../audio/hits/manifest.json';
-  const DEFAULT_SWITCH = '오테뮤 피치 V3';
-
   const SENTENCES = [
     '별이 빛나는 밤에 작은 소리를 듣는다.',
     '창밖으로 따뜻한 바람이 분다.',
@@ -52,129 +44,61 @@
 
   const $ = id => document.getElementById(id);
   const sentenceEl = $('sentence'), input = $('typeInput');
-  const switchSelect = $('switchSelect'), presetSelect = $('presetSelect');
+  const switchSelect = $('switchSelect');
   const nowEl = $('nowSwitch'), volume = $('volume'), volumeValue = $('volumeValue');
+  const K = window.KidiStore, Sound = window.KidiSound;
+  const byId = window.kidiSwitch;
 
-  const store = {
-    get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
-    set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
-  };
-
-  /* ---------- 소리 ---------- */
-  const Ctx = window.AudioContext || window.webkitAudioContext;
-  const ctx = new Ctx();
-  const master = ctx.createGain(); master.connect(ctx.destination);
-  let manifest = {};
-  const buffers = {};      // 스위치 이름 → AudioBuffer[]
-  const loading = {};
-
-  function load(name){
-    if(buffers[name]) return Promise.resolve(buffers[name]);
-    if(loading[name]) return loading[name];
-    const m = manifest[name];
-    if(!m) return Promise.resolve([]);
-    loading[name] = Promise.all(Array.from({length:m.count}, (_, i) =>
-      fetch(`../${m.dir}/${i+1}.wav`).then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => ctx.decodeAudioData(b, ok, no)))
-    )).then(list => (buffers[name] = list));
-    return loading[name];
-  }
-  function play(name){
-    const list = buffers[name];
-    if(!list || !list.length){ load(name); return; }   // 아직 안 불러왔으면 이번 타건은 조용히 넘어감
-    if(ctx.state === 'suspended') ctx.resume();
-    const src = ctx.createBufferSource();
-    src.buffer = list[Math.floor(Math.random() * list.length)];
-    src.playbackRate.value = 0.97 + Math.random() * 0.06;  // 같은 소리 반복이 어색하지 않게 아주 살짝 높낮이 변화
-    src.connect(master);
-    src.start();
-  }
-  function setVolume(v){
-    volume.value = v; volumeValue.textContent = v + '%';
-    master.gain.value = (v / 100) ** 1.6;                 // 귀에 자연스럽게 들리도록 곡선
-    store.set('kidiPlay.volume', v);
-  }
-
-  /* ---------- 스위치 설정 ---------- */
-  let setting = null;
+  /* ---------- 소리 설정 ---------- */
+  let setting = null, labLayout = null;
   let randomMap = {};          // 전체 랜덤일 때: 키 → 스위치
 
-  const names = () => Object.keys(manifest);
-  const pickRandom = () => { const n = names(); return n[Math.floor(Math.random() * n.length)]; };
-
   function switchFor(code){
-    if(!setting) return null;
-    if(setting.mode === 'all') return setting.switch;
-    if(setting.mode === 'keys') return (code && setting.keys && setting.keys[code]) || setting.base || DEFAULT_SWITCH;
-    // random: 실제 키를 알 수 있으면 키마다 고정, 모를 때(모바일 자판 등)는 칠 때마다 랜덤
-    if(!code) return pickRandom();
-    return randomMap[code] || (randomMap[code] = pickRandom());
+    if(setting.mode === 'single') return setting.id;
+    if(setting.mode === 'lab') return K.idFor(labLayout, code);
+    // random: 실제 키를 알 수 있으면 키마다 고정, 모를 때(휴대폰 자판 등)는 칠 때마다 랜덤
+    if(!code) return K.randomId();
+    return randomMap[code] || (randomMap[code] = K.randomId());
   }
 
-  function describe(s, presetName){
-    if(s.mode === 'all') return s.switch;
-    if(s.mode === 'random') return '전체 랜덤 · 키마다 다른 스위치';
-    return '연구소 설정' + (presetName ? ' · ' + presetName : '');
-  }
-
-  function apply(s, {from = 'play', presetName = ''} = {}){
-    if(s.mode === 'all' && !manifest[s.switch]) s = {mode:'all', switch:DEFAULT_SWITCH};
-    setting = s;
-    randomMap = {};
-    nowEl.textContent = describe(s, presetName);
-    switchSelect.value = s.mode === 'random' ? '__random' : (s.mode === 'all' ? s.switch : '__lab');
-    if(from === 'play') store.set('kidiPlay.setting', {setting:s, at:Date.now()});
-    // 필요한 소리 미리 불러오기
-    if(s.mode === 'all') load(s.switch);
-    else if(s.mode === 'random') names().forEach(load);
-    else new Set([s.base, ...Object.values(s.keys || {})].filter(Boolean)).forEach(load);
+  function apply(s, {remember = true} = {}){
+    labLayout = K.savedLayout();
+    if(s.mode === 'lab' && !labLayout) s = {mode:'single', id:K.DEFAULT_ID};
+    if(s.mode === 'single' && !byId(s.id)) s = {mode:'single', id:K.DEFAULT_ID};
+    setting = s; randomMap = {};
+    nowEl.textContent = s.mode === 'single' ? byId(s.id).name : s.mode === 'random' ? '전체 랜덤 · 키마다 다른 스위치' : '연구소에 저장한 배치';
+    switchSelect.value = s.mode === 'single' ? s.id : '__' + s.mode;
+    if(remember) K.set('kidiPlay.setting', {...s, at:Date.now()});   // 연구소 저장값(kidiLab.layout)은 건드리지 않음
+    if(s.mode === 'single') Sound.load(s.id);
+    else if(s.mode === 'random') K.withSound().forEach(x => Sound.load(x.id));
+    else new Set([labLayout.base, ...Object.values(labLayout.keys)]).forEach(Sound.load);
   }
 
   function buildSwitchSelect(){
-    const groups = {};
-    for(const name of names()){
-      const brand = name.split(' ')[0];
-      (groups[brand] = groups[brand] || []).push(name);
-    }
     const opt = (v, t) => Object.assign(document.createElement('option'), {value:v, textContent:t});
     switchSelect.innerHTML = '';
-    switchSelect.appendChild(opt('__random', '전체 랜덤 (키마다 다른 스위치)'));
-    const lab = opt('__lab', '연구소 설정 사용 중'); lab.hidden = true; lab.disabled = true;
-    switchSelect.appendChild(lab);
-    for(const [brand, list] of Object.entries(groups)){
+    const labOpt = opt('__lab', K.savedLayout() ? '연구소에 저장한 배치' : '연구소에 저장한 배치 (아직 없어요)');
+    labOpt.disabled = !K.savedLayout();
+    switchSelect.append(labOpt, opt('__random', '전체 랜덤 (키마다 다른 스위치)'));
+    for(const brand of window.KIDI_BRANDS){
       const g = document.createElement('optgroup'); g.label = brand;
-      list.forEach(n => g.appendChild(opt(n, n)));
+      K.withSound().filter(x => x.brand === brand).forEach(x => g.appendChild(opt(x.id, x.name)));
       switchSelect.appendChild(g);
     }
     switchSelect.setAttribute('aria-label', '스위치 바꾸기');
   }
 
-  function buildPresetSelect(){
-    const presets = store.get('kidiLab.presets') || [];
-    presetSelect.innerHTML = '';
-    const head = document.createElement('option');
-    head.value = ''; head.textContent = presets.length ? '연구소 설정 불러오기' : '연구소에 저장한 설정이 아직 없어요';
-    presetSelect.appendChild(head);
-    presets.forEach((p, i) => {
-      const o = document.createElement('option'); o.value = String(i); o.textContent = p.name;
-      presetSelect.appendChild(o);
-    });
-    presetSelect.disabled = !presets.length;
-    presetSelect.setAttribute('aria-label', '연구소 설정 불러오기');
-    return presets;
-  }
-
+  // 스위치를 바꿔도 치던 글은 그대로 둬요
   switchSelect.addEventListener('change', () => {
     const v = switchSelect.value;
-    apply(v === '__random' ? {mode:'random'} : {mode:'all', switch:v});
+    apply(v === '__random' ? {mode:'random'} : v === '__lab' ? {mode:'lab'} : {mode:'single', id:v});
     input.focus();
   });
-  presetSelect.addEventListener('change', () => {
-    const presets = store.get('kidiLab.presets') || [];
-    const p = presets[Number(presetSelect.value)];
-    if(p){ apply(p.setting, {presetName:p.name}); store.set('kidiPlay.setting', {setting:p.setting, at:Date.now(), presetName:p.name}); }
-    presetSelect.value = '';
-    input.focus();
-  });
+
+  function setVolume(v){
+    volume.value = v; volumeValue.textContent = v + '%';
+    Sound.setVolume(v);
+  }
 
   /* ---------- 문장 ---------- */
   let target = '', recent = [], composing = false, finished = false;
@@ -226,7 +150,7 @@
   $('nextBtn').addEventListener('click', () => { nextSentence(); input.focus(); });
 
   /* ---------- 키 누를 때 소리 ---------- */
-  const SILENT_KEYS = new Set(['Tab', 'Meta', 'Control', 'Alt', 'OS', 'ContextMenu']);
+  const SILENT_KEYS = new Set(['Tab', 'Meta', 'Control', 'Alt', 'OS', 'ContextMenu', 'Escape']);
   let lastKeyAt = 0;
 
   document.addEventListener('keydown', e => {
@@ -236,34 +160,25 @@
     // 입력칸 밖에서 글자를 치면 입력칸으로 데려옴
     if(document.activeElement !== input && e.key.length === 1 && tag !== 'BUTTON' && tag !== 'INPUT') input.focus();
     lastKeyAt = performance.now();
-    play(switchFor(e.code));
+    Sound.play(switchFor(e.code));     // 한글 조합 중에도 키 한 번에 소리 한 번
   });
-  // 휴대폰 자판처럼 keydown이 안 오는 경우를 위한 예비
+  // 휴대폰 자판처럼 keydown이 오지 않을 때만 대신 소리 (같은 키에 두 번 나지 않게)
   input.addEventListener('beforeinput', () => {
-    if(performance.now() - lastKeyAt > 80) play(switchFor(''));
+    if(performance.now() - lastKeyAt > 80) Sound.play(switchFor(''));
   });
 
   volume.addEventListener('input', () => setVolume(Number(volume.value)));
 
   /* ---------- 시작 ---------- */
-  (async function start(){
-    try {
-      manifest = await (await fetch(MANIFEST_URL)).json();
-    } catch(e){
-      nowEl.textContent = '소리를 불러오지 못했어요';
-      return;
-    }
-    buildSwitchSelect();
-    buildPresetSelect();
-    setVolume(store.get('kidiPlay.volume') ?? 70);
+  buildSwitchSelect();
+  setVolume(Sound.volume);
+  const saved = K.get('kidiPlay.setting');
+  const layout = K.savedLayout();
+  // 연구소에서 더 최근에 저장했으면 그 배치로 시작
+  if(layout && (!saved || layout.savedAt > (saved.at || 0))) apply({mode:'lab'}, {remember:false});
+  else if(saved && saved.mode) apply(saved, {remember:false});
+  else apply({mode:'single', id:K.DEFAULT_ID}, {remember:false});
 
-    // 연구소에서 마지막으로 적용한 설정과 플레이룸에서 고른 설정 중 더 최근 것을 씀
-    const lab = store.get('kidiLab.applied'), mine = store.get('kidiPlay.setting');
-    if(lab && (!mine || lab.at > mine.at)) apply(lab.setting, {from:'lab', presetName:lab.presetName});
-    else if(mine) apply(mine.setting, {from:'restore', presetName:mine.presetName});
-    else apply({mode:'all', switch:DEFAULT_SWITCH}, {from:'restore'});
-
-    nextSentence();
-    if(window.matchMedia('(hover: hover)').matches) input.focus();   // 휴대폰에서는 자판이 갑자기 올라오지 않게
-  })();
+  nextSentence();
+  if(window.matchMedia('(hover: hover)').matches) input.focus();   // 휴대폰에서는 자판이 갑자기 올라오지 않게
 })();
