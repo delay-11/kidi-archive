@@ -106,12 +106,7 @@ main[data-view="desk-front"] .shortcuts{display:block}
 .shortcuts ul a,.shortcuts ul button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:64px;padding:8px 4px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:inherit;font-size:13px;font-weight:650;line-height:1.25;text-align:center;text-decoration:none;word-break:keep-all;cursor:pointer}
 .shortcuts svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 @media (hover:hover){.shortcuts ul a:hover,.shortcuts ul button:hover{background:var(--active);color:#352d25;border-color:var(--active)}}
-/* 휴대폰: 바로가기 항상 보이기 */
-@media (hover:none){
-  .menu-toggle{display:none}
-  .shortcuts ul{display:grid;margin-top:0}
-  main[data-view="desk-front"]{--chrome:150px}
-}
+/* 휴대폰도 PC와 같이 '메뉴 보기'로 펼침 */
 
 /* ---------- 책상 위에 열리는 콘텐츠 창 ---------- */
 html.section-open{overflow:hidden}
