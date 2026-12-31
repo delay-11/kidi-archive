@@ -1,4 +1,4 @@
-/* KIDI WORLD — 타건 플레이룸 (world.css 위에 덧붙임) */
+/* KIDI WORLD — 타건 플레이룸 (section.css 위에 덧붙임) */
 
 :root{
   --ghost:#B9ABA0;          /* 아직 안 친 글자 */
@@ -9,7 +9,8 @@
   --wrong:#FF6B72;
 }
 
-.back-btn{text-decoration:none;color:var(--text)}
+.embed .play-title{display:none}
+.embed .play{padding-top:16px;padding-bottom:16px}
 
 .play{
   width:100%;max-width:880px;margin:0 auto;padding:8px 16px 0;

@@ -66,7 +66,7 @@ const META={
 const POSE_BOUNDS={"desk-front": {"rest": [17, 69, 199, 223], "eyes-closed": [18, 70, 197, 223], "yawn-peak": [14, 70, 193, 223], "head-down": [14, 104, 181, 223], "curl": [2, 114, 184, 223], "tail-1": [17, 69, 199, 223], "tail-2": [17, 69, 199, 223], "tail-3": [17, 69, 199, 223], "tail-4": [17, 69, 199, 223], "tail-5": [17, 69, 199, 223], "tail-6": [17, 69, 198, 223], "tail-7": [17, 69, 198, 223], "tail-8": [17, 69, 198, 223]}, "room-angle": {"rest": [4, 28, 186, 185], "eyes-closed": [5, 31, 182, 185], "yawn-peak": [2, 30, 169, 185], "head-down": [0, 59, 168, 185], "curl": [0, 75, 185, 185], "tail-1": [4, 28, 186, 185], "tail-2": [3, 28, 186, 185], "tail-3": [3, 28, 186, 185], "tail-4": [3, 28, 186, 185], "tail-5": [4, 28, 186, 185], "tail-6": [4, 28, 186, 185], "tail-7": [4, 28, 186, 185], "tail-8": [4, 28, 186, 185]}};
 const $=id=>document.getElementById(id);
 const root=document.documentElement;
-const viewFromHash=()=>location.hash==='#desk'?'desk-front':'room-angle';
+const viewFromHash=()=>location.hash.indexOf('#desk')===0?'desk-front':'room-angle';
 const st={view:viewFromHash(),mode:root.dataset.theme==='night'?'night':'day',motion:'auto',pose:'rest',action:'rest'};
 let desired={...st};
 const visible={window:true,monitor:true,lamp:true,glow:true,shadow:true,cat:true};
@@ -80,9 +80,9 @@ const transitions={yawn:['rest','yawn-peak'],lower:['rest','head-down'],curl:['h
 const catName=(p,m)=>'v4-cat-'+p+'-'+m+'.png',shadowName=(p,m)=>'v4-shadow-'+p+'-'+m+'.png';
 let seq=0,run=0,clicks=[],coolUntil=0,speechTimer,settling=false,blinkAmount=0,morph=null,reacting=false,lastLine='',restInteracted=false;
 const eyeCache=new Map();
-const greetings=['왔어? 보고 싶었어!','야옹! 나 좀 봐.','기다리고 있었어.','나랑 조금만 놀다 가.','안녕! 오늘도 쓰다듬어 줄 거지?','여기 있었어. 같이 놀자!'];
-const affection=['한 번 더!','좋아. 계속해 줘.','야옹, 야옹!','나 여기 있어!','손 떼지 말고 조금만 더.','너 옆에 있는 게 좋아.','헤헤, 기분 좋다.','벌써 끝이야?','오늘도 내 옆에 있어 줘.','응! 바로 거기!'];
-const guideLines=['나랑 놀다가 키보드 소리도 들어 봐.','스위치마다 소리가 다르더라. 같이 들어 볼래?','마음에 드는 스위치 찾으면 나한테도 알려 줘.'];
+const greetings=['왔어? 보고 싶었어!','기다리고 있었어.','나랑 조금만 놀다 가.','안녕! 오늘도 쓰다듬어 줄 거지?','여기 있었어. 같이 놀자!'];
+const affection=['한 번 더!','좋아. 계속해 줘.','나 여기 있어!','손 떼지 말고 조금만 더.','너 옆에 있는 게 좋아.','헤헤, 기분 좋다.','벌써 끝이야?','오늘도 내 옆에 있어 줘.','응! 바로 거기!'];
+const guideLines=['헤드셋 누르면 나랑 리듬 맞춰 볼 수 있어.','키보드 누르면 짧은 글 따라 치면서 소리 들을 수 있어.','스위치 진열대에서 마음에 드는 소리 찾아봐.','포스트잇 누르면 소리로 동그라미 그릴 수 있어.','모니터 누르면 스토어 구경할 수 있어.'];
 const yawnLines=['잠깐만, 하품 중이잖아.','아, 잠깐만…','지금 좀 졸려.','하품 끝나면 만져 줘.'];
 const restLines=['나 자고 있잖아.','지금은 좀 내버려 둬.','조금 있다가 놀자.','건들지 마, 잘래.'];
 function randomLine(pool){
@@ -263,7 +263,7 @@ async function wakeMotion(token){
 function render(){
  const v=st.view,m=st.mode,s=META.views[v].sprite,b=POSE_BOUNDS[v][st.pose]||POSE_BOUNDS[v].rest;
  root.dataset.theme=m;
- $('scene').dataset.view=v;
+ $('scene').dataset.view=v;$('stage').dataset.view=v;
  document.querySelectorAll('[data-view-btn]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.viewBtn===v));
  document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.mode===m));
  $('modeLabel').textContent=m==='day'?'저녁으로':'아침으로';
@@ -293,7 +293,7 @@ async function apply(patch){
  try{
   await Promise.all(files(next).map(n=>load(next.view,n)));
   if(token!==seq)return false;
-  Object.assign(st,next);render();return true
+  Object.assign(st,next);render();$('still').classList.add('gone');return true
  }catch(e){console.error(e);if(token===seq){desired={...st};say('이미지를 불러오지 못했어. 다시 눌러줘.')}return false}
 }
 function say(msg,ms=2800){
@@ -374,15 +374,10 @@ async function chooseMotion(name){
  }while(run===token&&visible.cat&&desired.motion===name&&!reduce);
 }
 async function changeScene(key,val,push=true){
- silence();clearActive();
+ silence();
  if(key==='mode'){try{localStorage.setItem('kidiWorldTheme',val)}catch(e){}}
- if(key==='view'&&push&&val!==viewFromHash()){
-  if(val==='desk-front')history.pushState({view:'desk'},'','#desk');
-  else history.pushState({view:'room'},'',location.pathname+location.search);
- }
  await apply({[key]:val});warm()
 }
-document.querySelectorAll('[data-view-btn]').forEach(b=>b.onclick=()=>changeScene('view',b.dataset.viewBtn));
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>changeScene('mode',b.dataset.mode));
 $('motionSelect').onchange=()=>chooseMotion($('motionSelect').value);
 document.querySelectorAll('[data-layer]').forEach(b=>b.onchange=async()=>{
@@ -393,14 +388,8 @@ document.querySelectorAll('[data-layer]').forEach(b=>b.onchange=async()=>{
   if(b.checked&&run===token)autoLoop(token)
  }else{render()}
 });
-$('viewHit').onclick=()=>{
- if(desired.view==='desk-front'&&history.state&&history.state.view==='desk'){history.back();return}
- changeScene('view',desired.view==='room-angle'?'desk-front':'room-angle');
-};
-addEventListener('popstate',()=>changeScene('view',viewFromHash(),false));
 $('modeHit').onclick=()=>changeScene('mode',desired.mode==='day'?'night':'day');
 $('catClick').onclick=async()=>{
- clearActive();
  if(!visible.cat)return;
  const now=Date.now();
  // The mood depends on what Tani is doing, never on an arbitrary click count.
@@ -436,33 +425,5 @@ $('catClick').onclick=async()=>{
 (async()=>{await apply(st);warm();autoLoop(run,3500)})();
 
 
-/* ---------- 물건 = 메뉴 (운영용) ---------- */
-const CONTENTS={
- typing:{eyebrow:'KEYBOARD',title:'타건 플레이룸',href:'typing.html'},
- lab:{eyebrow:'SWITCH TESTER',title:'스위치 연구소',desc:'스위치를 찾아보고, 소리를 듣고, 내 키보드에 조합해서 저장해요.'},
- worldcup:{eyebrow:'MONITOR',title:'소리 이상형 월드컵',desc:'이름과 사진은 가리고, 소리만 듣고 더 좋은 쪽을 골라요.'},
- ripple:{eyebrow:'MOUSE',title:'타입별 원형 반응',desc:'스위치 종류마다 다른 모양의 동그라미가 퍼져요.'}
-};
-const canHover=matchMedia('(hover: hover)');
-let activeSpot=null;
-function clearActive(){if(activeSpot){activeSpot.classList.remove('is-active');activeSpot=null}}
-const sheet=$('contentSheet');
-function openContent(key){
- const c=CONTENTS[key];if(!c)return;
- if(c.href){location.href=c.href;return}
- $('sheetEyebrow').textContent=c.eyebrow;$('sheetTitle').textContent=c.title;$('sheetDesc').textContent=c.desc;
- silence();sheet.showModal();
-}
-sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.close()});
-sheet.addEventListener('close',clearActive);
-function touchFirst(btn,e){
- // 마우스가 없는 기기: 첫 터치는 외곽선과 안내만, 한 번 더 누르면 들어가기
- if(!canHover.matches&&e.detail>0&&activeSpot!==btn){clearActive();activeSpot=btn;btn.classList.add('is-active');return true}
- return false;
-}
-document.querySelectorAll('[data-content]').forEach(btn=>{
- btn.setAttribute('aria-label',btn.querySelector('.chip b').textContent+', '+CONTENTS[btn.dataset.content].title+' 열기');
- btn.addEventListener('click',e=>{if(!touchFirst(btn,e))openContent(btn.dataset.content)});
-});
-document.querySelectorAll('[data-enter]').forEach(btn=>btn.addEventListener('click',()=>changeScene('view','desk-front')));
-document.addEventListener('click',e=>{if(activeSpot&&!e.target.closest('.spot'))clearActive()});
+/* 다른 파일(nav.js)에서 쓰는 연결 */
+window.kidiScene={setView:v=>v===desired.view?Promise.resolve():changeScene('view',v),view:()=>desired.view,silence};

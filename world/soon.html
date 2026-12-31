@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>준비 중 · KIDI WORLD</title>
+<link rel="stylesheet" href="section.css">
+<script>
+  (function(){
+    var saved = null;
+    try { saved = localStorage.getItem('kidiWorldTheme'); } catch(e){}
+    var night = saved ? saved === 'night' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.theme = night ? 'night' : 'day';
+    if(/[?&]embed=1/.test(location.search)) document.documentElement.classList.add('embed');
+  })();
+</script>
+<style>
+  .soon{flex:1;display:grid;place-content:center;text-align:center;padding:40px 24px;gap:10px;max-width:480px;margin:0 auto}
+  .soon h1{margin:0;font-size:22px}
+  .soon p{margin:0;line-height:1.6;color:var(--text-dim)}
+  .soon .tag{justify-self:center;margin-top:8px;padding:6px 12px;border-radius:999px;background:var(--accent);color:#2B2724;font-size:13px;font-weight:700}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="back-btn" href="./#desk" data-to-desk aria-label="책상으로 돌아가기"><span class="chev" aria-hidden="true"></span><span class="back-label">책상</span></a>
+  <a class="logo" href="./" translate="no">KIDI<span aria-hidden="true">/</span>WORLD</a>
+  <span></span>
+</header>
+<main class="soon">
+  <h1 id="title">준비 중</h1>
+  <p id="desc"></p>
+  <span class="tag">곧 열려요</span>
+</main>
+<footer class="foot"><a href="../">KIDI ARCHIVE로 가기</a><span>© 2026 KidiKidi</span></footer>
+<script>
+  const INFO = {
+    lab:      ['스위치 연구소', '스위치를 찾아 듣고, 키마다 다른 스위치를 넣어 볼 수 있어요.'],
+    art:      ['타건 아트', '키를 누르거나 화면을 누를 때마다 스위치 소리와 함께 원이 그려져요.'],
+    worldcup: ['스위치 소리 이상형 월드컵', '이름은 가리고 소리만 듣고, 더 좋은 쪽을 골라 최고의 타건음을 찾아요.'],
+    rhythm:   ['탄이의 리듬교실', '탄이가 먼저 두드린 리듬을 듣고 똑같이 따라 쳐요.']
+  };
+  const key = new URLSearchParams(location.search).get('c');
+  const info = INFO[key];
+  if(info){
+    document.getElementById('title').textContent = info[0];
+    document.getElementById('desc').textContent = info[1];
+    document.title = info[0] + ' · KIDI WORLD';
+  }
+</script>
+<script src="embed.js"></script>
+</body>
+</html>

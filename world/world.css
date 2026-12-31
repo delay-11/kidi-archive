@@ -1,5 +1,5 @@
 /* KIDI WORLD — 디오라마 (최종 프로토타입 디자인 그대로)
-   그림 레이어 위치·순서는 바꾸지 않아요. 아래 .spot / .chip / .sheet 만 운영용으로 덧붙였어요. */
+   그림 레이어 위치·순서는 바꾸지 않아요. 아래 .spot / .chip / 바로가기 / 콘텐츠 창은 운영용으로 덧붙였어요. */
 
 :root{font-family:system-ui,-apple-system,"Pretendard","Malgun Gothic",sans-serif;color:#302a29;background:#f5f1ed;--panel:#fffdfa;--line:#e3dad1;--muted:#7c706b;--active:#ecd18a;--accent:#564b3f;
   --yellow:#F3D488;--outline:#FFF6DC;--outline-shadow:rgba(163,95,0,.45);--ease:cubic-bezier(.22,.8,.24,1)}
@@ -13,7 +13,7 @@ button[aria-pressed=true]{background:var(--active);color:#352d25}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #c8a53b;outline-offset:3px}
 
 /* 무대: 화면 높이 안에 다 들어오게 */
-.view{position:relative;width:min(100%,calc((100svh - 56px) * 1452 / 1083));margin:0 auto;aspect-ratio:1452/1083;border-radius:18px;overflow:hidden;background:var(--panel);box-shadow:0 14px 42px #15101818}
+.view{position:relative;width:min(100%,calc((100svh - var(--chrome,56px)) * 1452 / 1083));margin:0 auto;aspect-ratio:1452/1083;border-radius:18px;overflow:hidden;background:var(--panel);box-shadow:0 14px 42px #15101818}
 .view img,.view canvas{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none}
 .view .sprite{inset:auto;object-fit:fill}
 .cat-click{position:absolute;border:0;background:transparent;padding:0;border-radius:45%;cursor:pointer;z-index:6}
@@ -47,30 +47,17 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #c8a5
 .spot:focus-visible{outline:none}
 .spot.is-active::after,.spot:focus-visible::after{opacity:1;transform:none}
 .spot-enter{border-radius:22px}
+a.spot{color:inherit;text-decoration:none}
 @media (hover:hover){
   .spot:hover::after{opacity:1;transform:none}
   .spot:hover .chip{opacity:1;transform:translate(-50%,0)}
   .spot:hover .chip-left{transform:translate(0,0)}
 }
 /* 안내 칩: 호버·포커스·첫 터치 때만 */
-.chip{position:absolute;left:50%;bottom:calc(100% + 10px);display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:7px 12px;border-radius:12px;background:var(--panel);color:inherit;box-shadow:0 6px 20px rgba(60,40,30,.18);white-space:nowrap;text-align:left;font-weight:400;opacity:0;transform:translate(-50%,4px);transition:opacity .18s var(--ease),transform .18s var(--ease);pointer-events:none;z-index:3}
-.chip b{font-size:13px;font-weight:700}
-.chip small{font-size:12px;color:var(--muted)}
+.chip{position:absolute;left:50%;bottom:calc(100% + 10px);display:block;padding:7px 12px;border-radius:12px;background:var(--panel);color:inherit;box-shadow:0 6px 20px rgba(60,40,30,.18);white-space:nowrap;font-size:13px;font-weight:650;line-height:1.3;opacity:0;transform:translate(-50%,4px);transition:opacity .18s var(--ease),transform .18s var(--ease);pointer-events:none;z-index:3}
 .chip-left{left:auto;right:0;transform:translate(0,4px)}
 .spot.is-active .chip,.spot:focus-visible .chip{opacity:1;transform:translate(-50%,0)}
 .spot.is-active .chip-left,.spot:focus-visible .chip-left{transform:translate(0,0)}
-
-/* ---------- 콘텐츠 안내 창 (준비 중) ---------- */
-.sheet{width:min(420px,calc(100% - 32px));border:0;border-radius:20px;padding:26px 24px 22px;background:var(--panel);color:inherit;box-shadow:0 20px 60px rgba(30,20,20,.3)}
-.sheet::backdrop{background:rgba(30,24,30,.45)}
-.sheet[open]{animation:sheetIn .28s var(--ease)}
-@keyframes sheetIn{from{opacity:0;transform:translateY(10px)}}
-.sheet-eyebrow{margin:0 0 6px;font-size:12px;letter-spacing:.06em;color:var(--muted)}
-.sheet h2{margin:0 0 8px;font-size:22px}
-.sheet p{margin:0 0 6px;line-height:1.6}
-.sheet-soon{font-size:13px;color:var(--muted)}
-.sheet form{margin-top:18px}
-.btn-accent{width:100%;min-height:48px;border-radius:14px;background:var(--yellow);color:#2B2724;font-weight:700;font-size:15px}
 
 /* ---------- 개발 확인용 (?dev) ---------- */
 .dev-only{display:none!important}
@@ -91,8 +78,79 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #c8a5
   button{padding:8px 9px;font-size:12px}
   .view{border-radius:12px}
   .speech{font-size:11px;padding:8px 10px}
-  .chip{padding:5px 9px;border-radius:10px}.chip b{font-size:12px}.chip small{font-size:11px}
+  .chip{padding:5px 9px;border-radius:10px;font-size:12px}
   .toolbox{align-items:flex-start;flex-direction:column;padding:12px}
   .motion-panel{width:100%;max-width:none}.motion-row select{width:100%}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}.view .sprite.breathing{animation:none}.sheet[open]{animation:none}}
+
+/* ---------- 처음 보여 주는 완성 그림 ---------- */
+.view .still{transition:opacity .35s var(--ease)}
+.view .still.gone{opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility 0s .35s}
+
+/* ---------- 방 전체: 방 안을 누르면 책상으로 ---------- */
+.spot-room{z-index:4;border-radius:40px}
+.spot-room::after{display:none}
+
+/* ---------- 마우스를 올렸을 때만 보이는 그림 ---------- */
+.hover-icon{position:absolute;pointer-events:none;opacity:0;transition:opacity .2s var(--ease),transform .2s var(--ease)}
+.hover-icon.bag{right:3.5%;top:7%;width:13%;filter:drop-shadow(0 3px 6px rgba(40,30,30,.25));transform:translateY(3px)}
+.hover-icon.doodle{left:12%;top:16%;width:76%}
+.hover-icon.doodle path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .55s var(--ease)}
+:root[data-theme="night"] .hover-icon.doodle path{stroke:#6E522B}
+.spot:focus-visible .hover-icon{opacity:1;transform:none}
+.spot:focus-visible .doodle path{stroke-dashoffset:0}
+@media (hover:hover){
+  .spot:hover .hover-icon{opacity:1;transform:none}
+  .spot:hover .doodle path{stroke-dashoffset:0}
+}
+
+/* ---------- 정면 하단 바로가기 ---------- */
+main[data-view="desk-front"]{--chrome:118px}
+main[data-view="desk-front"]:has(.shortcuts.is-open){--chrome:196px}
+.shortcuts{display:none;width:min(100%,calc((100svh - var(--chrome,56px)) * 1452 / 1083));margin:12px auto 0}
+main[data-view="desk-front"] .shortcuts{display:block}
+.menu-toggle{display:block;margin:0 auto;border:1px solid var(--line);background:var(--panel);min-height:40px;padding:0 18px;font-size:14px}
+.shortcuts ul{list-style:none;margin:10px 0 0;padding:0;display:none;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.shortcuts.is-open ul{display:grid}
+.shortcuts li{display:flex}
+.shortcuts ul a,.shortcuts ul button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:64px;padding:8px 4px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:inherit;font-size:13px;font-weight:650;line-height:1.25;text-align:center;text-decoration:none;word-break:keep-all;cursor:pointer}
+.shortcuts svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){.shortcuts ul a:hover,.shortcuts ul button:hover{background:var(--active);color:#352d25;border-color:var(--active)}}
+/* 휴대폰: 바로가기 항상 보이기 */
+@media (hover:none){
+  .menu-toggle{display:none}
+  .shortcuts ul{display:grid;margin-top:0}
+  main[data-view="desk-front"]{--chrome:150px}
+}
+
+/* ---------- 책상 위에 열리는 콘텐츠 창 ---------- */
+html.section-open{overflow:hidden}
+.section{position:fixed;inset:0;z-index:50;display:grid;place-items:center}
+.section[hidden]{display:none}
+.section-dim{position:absolute;inset:0;background:rgba(24,18,26,.42);opacity:0;transition:opacity .22s var(--ease)}
+.section-panel{position:relative;display:flex;flex-direction:column;width:min(880px,calc(100vw - 48px));height:min(88svh,820px);border-radius:20px;background:var(--panel);box-shadow:0 24px 70px rgba(20,14,20,.35);overflow:hidden;opacity:0;transform:scale(.9);transition:opacity .22s var(--ease),transform .26s var(--ease)}
+.section.is-open .section-dim{opacity:1}
+.section.is-open .section-panel{opacity:1;transform:none}
+.section.is-compact .section-panel{width:min(520px,calc(100vw - 48px));height:auto}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 22px;border-bottom:1px solid var(--line)}
+.section-head h2{margin:0;font-size:17px;font-weight:750}
+.section-close{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--panel);font-size:14px}
+.section-close span[aria-hidden]{font-size:20px;line-height:1;font-weight:400}
+.section-body{flex:1;min-height:0;display:flex;flex-direction:column}
+.section-body iframe{flex:1;width:100%;border:0;background:var(--panel)}
+.playzone{display:grid;gap:12px;padding:20px 22px 24px}
+.playzone[hidden]{display:none}
+.playzone-lead{margin:0 0 4px;color:var(--muted);font-size:14px}
+.play-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:var(--panel);text-align:left;font-weight:400}
+.play-card b{font-size:17px;font-weight:750}
+.play-card span{font-size:14px;color:var(--muted)}
+@media (hover:hover){.play-card:hover{background:var(--active);border-color:var(--active);color:#352d25}.play-card:hover span{color:#5b4e44}}
+@media(max-width:650px){
+  .section-panel,.section.is-compact .section-panel{width:100%;height:100%;border-radius:0}
+  .section.is-compact{place-items:end center}
+  .section.is-compact .section-panel{height:auto;border-radius:20px 20px 0 0}
+  .section-close{min-height:44px;min-width:44px}
+  .shortcuts ul a,.shortcuts ul button{font-size:12px;min-height:66px;padding:8px 2px}
+}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.view .sprite.breathing{animation:none}}

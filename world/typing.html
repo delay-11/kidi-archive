@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="world.css">
+<link rel="stylesheet" href="section.css">
 <link rel="stylesheet" href="typing.css">
 <script>
   (function(){
@@ -17,13 +17,14 @@
     try { saved = localStorage.getItem('kidiWorldTheme'); } catch(e){}
     var night = saved ? saved === 'night' : window.matchMedia('(prefers-color-scheme: dark)').matches;
     document.documentElement.dataset.theme = night ? 'night' : 'day';
+    if(/[?&]embed=1/.test(location.search)) document.documentElement.classList.add('embed');
   })();
 </script>
 </head>
 <body>
 
 <header class="topbar">
-  <a class="back-btn" href="./#desk" aria-label="책상으로 돌아가기">
+  <a class="back-btn" href="./#desk" data-to-desk aria-label="책상으로 돌아가기">
     <span class="chev" aria-hidden="true"></span><span class="back-label">책상</span>
   </a>
   <a class="logo" href="./" translate="no">KIDI<span aria-hidden="true">/</span>WORLD</a>
@@ -72,6 +73,7 @@
   <span>© 2026 KidiKidi</span>
 </footer>
 
+<script src="embed.js"></script>
 <script src="theme.js"></script>
 <script src="typing.js"></script>
 </body>

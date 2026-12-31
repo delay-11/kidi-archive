@@ -1,0 +1,72 @@
+/* KIDI WORLD — 콘텐츠 화면 공통 (타건 플레이룸, 연구소, 게임, 타건 아트)
+   책상 위에 열릴 때는 주소에 ?embed=1 이 붙고, 위쪽 줄과 아래쪽 줄을 숨겨요.
+   따로 열었을 때는 위쪽 줄(책상으로·로고·낮밤)과 아래쪽 줄이 보여요. */
+
+:root{
+  --font-body:system-ui,-apple-system,"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --font-display:'Space Grotesk',system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --bg:#F5F1ED;
+  --text:#2B2724;
+  --text-dim:#7C706B;
+  --surface:#FFFDFA;
+  --line:#E6DBD2;
+  --accent:#F3D488;       /* 채도 낮은 노란색 */
+  --accent-ink:#2B2724;
+  --focus:#2B2724;
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+:root[data-theme="night"]{
+  --bg:#24212A;
+  --text:#F1E8DE;
+  --text-dim:#B8AEB9;
+  --surface:#302C36;
+  --line:#4B4451;
+  --accent:#F3D488;
+  --accent-ink:#1B1C2B;
+  --focus:#F3D488;
+}
+/* 책상 위 창 안에서는 창과 같은 바탕색 */
+.embed{--bg:var(--surface)}
+:root.embed[data-theme="night"]{--bg:#302C36}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  min-height:100dvh;display:flex;flex-direction:column;
+  background:var(--bg);color:var(--text);
+  font-family:var(--font-body);-webkit-font-smoothing:antialiased;
+  transition:background-color .6s var(--ease),color .6s var(--ease);
+}
+.embed body{min-height:100%}
+button{font:inherit;color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+
+/* ---------- 위쪽 줄 (따로 열었을 때만) ---------- */
+.topbar{width:100%;max-width:880px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 16px}
+.logo{grid-column:2;font-family:var(--font-display);font-weight:700;font-size:17px;letter-spacing:.04em;color:var(--text);text-decoration:none}
+.logo span{color:var(--text-dim);margin:0 1px}
+.back-btn,.theme-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:14px;cursor:pointer;text-decoration:none}
+.back-btn{grid-column:1;justify-self:start}
+.theme-btn{grid-column:3;justify-self:end}
+.chev{width:8px;height:8px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-left:3px}
+.theme-icon{width:14px;height:14px;border-radius:50%;box-shadow:inset -5px -2px 0 0 currentColor}
+:root[data-theme="night"] .theme-icon{box-shadow:none;background:var(--accent)}
+@media (max-width:420px){
+  .back-label,.theme-label{display:none}
+  .back-btn,.theme-btn{width:40px;padding:0;justify-content:center}
+  .back-btn .chev{margin-left:4px}
+}
+
+/* ---------- 아래쪽 줄 (따로 열었을 때만) ---------- */
+.foot{width:100%;max-width:880px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;padding:20px 16px 24px;font-size:12px;color:var(--text-dim)}
+.foot a{color:inherit;text-underline-offset:3px}
+
+.embed .topbar,.embed .foot{display:none}
+
+/* ---------- 공통 버튼 ---------- */
+.btn-accent{min-height:48px;padding:0 20px;border:0;border-radius:14px;background:var(--accent);color:#2B2724;font-weight:700;font-size:15px;cursor:pointer}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
